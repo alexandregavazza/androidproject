@@ -1,0 +1,6 @@
+Sources
+Creating a Simple Graph in Android Studio with GraphView htps://www.youtube.com/watch?v=zbTvJZX0UDk 
+API Weather Source https://openweathermap.org/appid 
+Best Weather Apps and Weather Widgets for Android  https://zocada.com/using-intents-extras-pass-data-activities-android-beginners-guide/ 
+GraphLib: An open source Android library for graphs https://www.javaworld.com/article/3226733/graphlib-an-open-source-android-library-for-graphs.html
+
