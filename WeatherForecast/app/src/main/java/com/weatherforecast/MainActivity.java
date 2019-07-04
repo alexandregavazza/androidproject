@@ -4,6 +4,8 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.location.Address;
+import android.location.Geocoder;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -16,7 +18,17 @@ import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.w3c.dom.Text;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.List;
+import java.util.Locale;
 
 import static android.location.LocationManager.GPS_PROVIDER;
 
@@ -28,10 +40,6 @@ public class MainActivity extends AppCompatActivity {
         Log.d("M ACT/ONCREATE", "CALLING...");
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        // FORCE TO GO TO CELLPHONE SETTINGS TO CHANGE GPS PERMISSION
-        Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-        startActivity(intent);
 
         txtLocation = (TextView) findViewById(R.id.txtLocation);
 
@@ -48,6 +56,10 @@ public class MainActivity extends AppCompatActivity {
                 // to handle the case where the user grants the permission. See the documentation
                 // for ActivityCompat#requestPermissions for more details.
                 Log.d("M ACT/ONCREATE", "GPS ACCESS DISABLED.");
+
+                // FORCE TO GO TO CELLPHONE SETTINGS TO CHANGE GPS PERMISSION
+                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                startActivity(intent);
             } else {
                 Log.d("M ACT/ONCREATE", "GPS ACCESS ENABLED.");
             }
@@ -65,35 +77,85 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public class GPSLocationListener implements LocationListener {
-        public String latitude = "";
-        public String longitude = "";
+        public double latitude = 0;
+        public double longitude = 0;
+        public String locality = "";
 
         @Override
         public void onLocationChanged(Location location) {
             Log.d("M ACT/ONLOCATIONCHANGE", "CALLING...");
-            latitude = Double.toString(location.getLatitude());
-            longitude = Double.toString(location.getLongitude());
-
-            String gpsResult = "Location: \n[LAT] " + latitude + " / [LNG] " + longitude;
-            txtLocation.setText(gpsResult);
+            latitude = location.getLatitude();
+            longitude = location.getLongitude();
 
             Log.d("GPS LISTENER", latitude + " / " + longitude);
+            Geocoder geocoder = new Geocoder(getBaseContext(), Locale.getDefault());
+            List<Address> addressList;
+
+            try {
+                addressList = geocoder.getFromLocation(37.42279, -122.08506, 1);
+                //addressList = geocoder.getFromLocation(latitude, longitude, 1);
+
+                Log.d("GPS LISTENER", "FOI");
+                if (addressList.size() > 0) {
+                    locality = addressList.get(0).getLocality();
+                    Log.d("GPS LISTENER", locality);
+                }
+
+                Log.d("GPS LISTENER", "NFOI");
+                OpenWeatherAPI open = new OpenWeatherAPI();
+                Log.d("GPS LISTENER", "JSON" + open.getJSONWeather(getBaseContext(), locality).toString());
+            } catch (IOException e) {
+                Log.d("GPS LISTENER", e.getMessage());
+            }
+            finally {
+                txtLocation.setText(locality);
+            }
+
             Log.d("M ACT/ONLOCATIONCHANGE", "TERMINATED...");
         }
 
         @Override
-        public void onStatusChanged(String s, int i, Bundle bundle) {
-
-        }
+        public void onStatusChanged(String s, int i, Bundle bundle) { }
 
         @Override
-        public void onProviderEnabled(String s) {
-
-        }
+        public void onProviderEnabled(String s) { }
 
         @Override
-        public void onProviderDisabled(String s) {
+        public void onProviderDisabled(String s) { }
+    }
 
+    public class OpenWeatherAPI {
+        private static final String URL_OPEN_WEATHER_MAP_API = "http://samples.openweathermap.org/data/2.5/weather?q=%s&units=metric";
+
+        public JSONObject getJSONWeather(Context context, String locality) {
+            try {
+                Log.d("M ACT/GETJSONWEATHER", "CALLING...");
+                URL url = new URL(String.format(URL_OPEN_WEATHER_MAP_API, locality));
+                HttpURLConnection httpConn = (HttpURLConnection)url.openConnection();
+
+                httpConn.addRequestProperty("x-api-key", "04938ac2bc4b113ab61c91062e68a3d9");
+                BufferedReader bufReader = new BufferedReader(new InputStreamReader(httpConn.getInputStream()));
+
+                StringBuffer json = new StringBuffer(1024);
+                String singleLine = "";
+
+                while ((singleLine = bufReader.readLine()) != null)
+                    json.append(singleLine).append("\n");
+
+                bufReader.close();
+                JSONObject jObject = new JSONObject(json.toString());
+
+                // 404 for not successful
+                if (jObject.getInt("cod") != 200)
+                    Log.d("M ACT/GETJSONWEATHER", "Error on getting OPEN WEATHER API.\n");
+
+                return jObject;
+            } catch (IOException | JSONException e) {
+                Log.d("M ACT/GETJSONWEATHER", e.getMessage());
+            }
+
+            Log.d("M ACT/GETJSONWEATHER", "TERMINATED...");
+            return null;
         }
     }
 }

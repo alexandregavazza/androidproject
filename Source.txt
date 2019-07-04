@@ -13,8 +13,12 @@ MULTIPLE THREAD
 GPS LOCATION
 	https://stackoverflow.com/questions/1513485/how-do-i-get-the-current-gps-location-programmatically-in-android
 	https://stackoverflow.com/questions/10931232/android-how-to-access-the-location-data-in-a-jpg
+	https://stackoverflow.com/questions/8828639/get-gps-location-via-a-service-in-android
+	https://medium.com/@droidbyme/android-turn-on-gps-programmatically-d585cf29c1ef
+	https://stackoverflow.com/questions/1513485/how-do-i-get-the-current-gps-location-programmatically-in-android
 GRAPH LIBRARY
 	GraphLib: An open source Android library for graphs https://www.javaworld.com/article/3226733/graphlib-an-open-source-android-library-for-graphs.html
-
+ASYNC TASK
+	https://www.upwork.com/hiring/mobile/why-you-should-use-asynctask-in-android-development/
 ICON
 	https://www.iconfinder.com/search/?q=weather&price=free
