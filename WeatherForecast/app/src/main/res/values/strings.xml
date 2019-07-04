@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Android Weather Forecast</string>
+    <string name="Location">Vancouver</string>
+    <string name="actualTemp">22°C</string>
+    <string name="actualWeather">Sunny</string>
+    <string name="maxTemp">25°C</string>
+    <string name="minTemp">18°C</string>
 </resources>
