@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Android Weather Forecast</string>
+    <string name="app_name">Android Weather</string>
     <string name="Location">Vancouver</string>
     <string name="actualTemp">22°C</string>
     <string name="actualWeather">Sunny</string>
