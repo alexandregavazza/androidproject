@@ -16,8 +16,12 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.squareup.picasso.Picasso;
+import com.squareup.picasso.PicassoProvider;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -39,11 +43,14 @@ import static android.location.LocationManager.GPS_PROVIDER;
 public class MainActivity extends AppCompatActivity {
     private TextView txtLocation;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         Log.d("M ACT/ONCREATE", "CALLING...");
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+
 
         if (android.os.Build.VERSION.SDK_INT > 9)
         {
@@ -84,6 +91,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         Log.d("M ACT/ONCREATE", "TERMINATED...");
+
     }
 
     public class GPSLocationListener implements LocationListener {
@@ -95,6 +103,7 @@ public class MainActivity extends AppCompatActivity {
         public Double minTemp = 0.0;
         public Double maxTemp = 0.0;
         public String weatherDescription = "";
+        public String weatherIcon = "";
 
         @Override
         public void onLocationChanged(Location location) {
@@ -108,7 +117,9 @@ public class MainActivity extends AppCompatActivity {
             TextView txtLabelTempMax = (TextView) findViewById(R.id.txtMax);
             TextView txtLabelWeather = (TextView) findViewById(R.id.txtWeather);
 
-            Log.d("GPS LISTENER", "LAT / LNG: " + latitude + " / " + longitude);
+
+
+              Log.d("GPS LISTENER", "LAT / LNG: " + latitude + " / " + longitude);
             Geocoder geocoder = new Geocoder(getBaseContext(), Locale.getDefault());
             List<Address> addressList;
 
@@ -132,6 +143,15 @@ public class MainActivity extends AppCompatActivity {
                 minTemp = jsonOMain.getDouble("temp_min");
                 maxTemp = jsonOMain.getDouble("temp_max");
                 weatherDescription = jsonOWeather.getString("main");
+                weatherIcon = jsonOWeather.getString("icon");
+                String iconURL = "http://openweathermap.org/img/wn/"+weatherIcon+"@2x.png";
+
+
+                //ICON
+                ImageView imgIcon = findViewById(R.id.imgIcon);
+                Picasso.get().load(iconURL).into(imgIcon);
+
+
 
                 Log.d("GPS LISTENER", temperature + " / " + minTemp + " / " + maxTemp);
             } catch (IOException e) {

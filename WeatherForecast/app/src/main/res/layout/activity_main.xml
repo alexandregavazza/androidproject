@@ -4,80 +4,75 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/picsunny"
-    tools:background="@drawable/snowing"
+    android:background="@drawable/piccloudy"
     tools:context=".MainActivity">
 
     <TextView
         android:id="@+id/txtWeather"
         android:layout_width="wrap_content"
         android:layout_height="50dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginLeft="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginBottom="304dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginRight="8dp"
         android:text="@string/actualWeather"
         android:textColor="@color/colorAccent"
-        android:textSize="36sp"
+        android:textSize="24sp"
         app:layout_constraintBaseline_toBaselineOf="@id/txtMax"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/txtMax"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toEndOf="@+id/txtMax" />
 
     <TextView
         android:id="@+id/txtMax"
         android:layout_width="wrap_content"
         android:layout_height="50dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginLeft="16dp"
-        android:layout_marginTop="388dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginBottom="32dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginRight="8dp"
+        android:layout_marginBottom="96dp"
         android:text="@string/maxTemp"
         android:textColor="@color/colorAccent"
-        android:textSize="36sp"
+        android:textSize="24sp"
         app:layout_constraintBaseline_toBaselineOf="@id/txtMin"
-        app:layout_constraintBottom_toTopOf="@+id/txtActualTemp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/txtMin"
-        app:layout_constraintStart_toEndOf="@+id/txtWeather"
-        app:layout_constraintTop_toBottomOf="@+id/txtLocation"
-        app:layout_constraintVertical_bias="0.52" />
+        app:layout_constraintStart_toEndOf="@+id/txtWeather" />
 
     <TextView
         android:id="@+id/txtMin"
         android:layout_width="wrap_content"
-        android:layout_height="50dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginLeft="16dp"
-        android:layout_marginEnd="98dp"
-        android:layout_marginRight="98dp"
-        android:layout_marginBottom="172dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginEnd="172dp"
+        android:layout_marginRight="172dp"
+        android:layout_marginBottom="64dp"
         android:text="@string/minTemp"
         android:textAppearance="@style/TextAppearance.AppCompat.Body1"
         android:textColor="@color/colorAccent"
-        android:textSize="36sp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toTopOf="@+id/imgAdmin"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/txtMax" />
 
     <TextView
         android:id="@+id/txtActualTemp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="123dp"
-        android:layout_marginLeft="123dp"
-        android:layout_marginEnd="181dp"
-        android:layout_marginRight="181dp"
-        android:layout_marginBottom="84dp"
+        android:layout_width="162dp"
+        android:layout_height="84dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginRight="8dp"
+        android:layout_marginBottom="8dp"
         android:text="@string/actualTemp"
         android:textColor="@color/colorAccent"
         android:textSize="72sp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.276"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintEnd_toStartOf="@+id/imgAdmin"
+        app:layout_constraintHorizontal_bias="0.04"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:fontFamily="@font/@tools:sample/full_names" />
 
     <TextView
         android:id="@+id/txtLocation"
@@ -88,16 +83,13 @@
         android:layout_marginTop="16dp"
         android:layout_marginEnd="21dp"
         android:layout_marginRight="21dp"
-        android:layout_marginBottom="397dp"
         android:text="@string/Location"
         android:textColor="@color/colorAccent"
         android:textSize="72sp"
-        app:layout_constraintBottom_toTopOf="@+id/txtWeather"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imgAdmin"
@@ -110,5 +102,21 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:srcCompat="@drawable/ic_add" />
+
+    <ImageView
+        android:id="@+id/imgIcon"
+        android:layout_width="45dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginRight="8dp"
+        android:layout_marginBottom="40dp"
+        app:layout_constrainedHeight="false"
+        app:layout_constraintBottom_toTopOf="@id/txtActualTemp"
+        app:layout_constraintEnd_toStartOf="@+id/txtWeather"
+        app:layout_constraintHorizontal_bias="0.619"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/ic_sun" />
 
 </android.support.constraint.ConstraintLayout>
