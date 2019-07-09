@@ -6,10 +6,13 @@ WEATHER APP SAMPLE
 	Best Weather Apps and Weather Widgets for Android  https://zocada.com/using-intents-extras-pass-data-activities-android-beginners-guide/ 
 WEATHER FORECAST API
 	Source https://openweathermap.org/appid
+	https://openweathermap.org/weather-conditions
 SQLLITE DOCUMENTATION
 	https://developer.android.com/training/data-storage/sqlite#java
 MULTIPLE THREAD
 	https://developer.android.com/training/multiple-threads
+GET IMAGE FROM URL
+	https://medium.com/@crossphd/android-image-loading-from-a-string-url-6c8290b82c5e
 GPS LOCATION
 	https://stackoverflow.com/questions/1513485/how-do-i-get-the-current-gps-location-programmatically-in-android
 	https://stackoverflow.com/questions/10931232/android-how-to-access-the-location-data-in-a-jpg
