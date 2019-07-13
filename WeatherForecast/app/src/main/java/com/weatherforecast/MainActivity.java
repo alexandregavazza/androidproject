@@ -16,8 +16,12 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.squareup.picasso.Picasso;
+import com.squareup.picasso.PicassoProvider;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -38,6 +42,7 @@ import static android.location.LocationManager.GPS_PROVIDER;
 
 public class MainActivity extends AppCompatActivity {
     private TextView txtLocation;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,6 +89,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         Log.d("M ACT/ONCREATE", "TERMINATED...");
+
     }
 
     public class GPSLocationListener implements LocationListener {
@@ -95,6 +101,7 @@ public class MainActivity extends AppCompatActivity {
         public Double minTemp = 0.0;
         public Double maxTemp = 0.0;
         public String weatherDescription = "";
+        public String weatherIcon = "";
 
         @Override
         public void onLocationChanged(Location location) {
@@ -108,7 +115,10 @@ public class MainActivity extends AppCompatActivity {
             TextView txtLabelTempMax = (TextView) findViewById(R.id.txtMax);
             TextView txtLabelWeather = (TextView) findViewById(R.id.txtWeather);
 
-            Log.d("GPS LISTENER", "LAT / LNG: " + latitude + " / " + longitude);
+            boolean validLocation = false;
+            locality = "[NO LOCATION]";
+
+            Log.d("M ACT/ONLOCATIONCHANGE", "LAT / LNG: " + latitude + " / " + longitude);
             Geocoder geocoder = new Geocoder(getBaseContext(), Locale.getDefault());
             List<Address> addressList;
 
@@ -116,22 +126,45 @@ public class MainActivity extends AppCompatActivity {
                 //addressList = geocoder.getFromLocation(37.42279, -122.08506, 1);
                 addressList = geocoder.getFromLocation(latitude, longitude, 1);
 
+                Log.d("M ACT/ONLOCATIONCHANGE", "addressList.size(): " + addressList.size());
+
                 if (addressList.size() > 0) {
-                    locality = addressList.get(0).getLocality();
-                    Log.d("GPS LISTENER", locality);
+                    Log.d("M ACT/ONLOCATIONCHANGE", addressList.toString());
+
+                    if (addressList.get(0).getSubAdminArea() != null || addressList.get(0).getLocality() != null) {
+                        if (addressList.get(0).getLocality() != null) {
+                            locality = addressList.get(0).getLocality();
+                            Log.d("M ACT/ONLOCATIONCHANGE", "SUB-ADMIN_AREA: " + locality);
+                            validLocation = true;
+                        } else if (addressList.get(0).getSubAdminArea() != null) {
+                            locality = addressList.get(0).getSubAdminArea();
+                            Log.d("M ACT/ONLOCATIONCHANGE", "LOCALITY: " + locality);
+                            validLocation = true;
+                        }
+                    }
                 }
 
-                OpenWeatherAPI open = new OpenWeatherAPI();
-                JSONObject jsonO = open.getJSONWeather(getBaseContext(), locality);
+                Log.d("M ACT/ONLOCATIONCHANGE", "VALIDLOCATION: " + validLocation);
 
-                JSONObject jsonOMain = jsonO.getJSONObject("main");
-                JSONArray jsonOWeatherArray = jsonO.getJSONArray("weather");
-                JSONObject jsonOWeather = jsonOWeatherArray.getJSONObject(0);
+                if (validLocation) {
+                    OpenWeatherAPI open = new OpenWeatherAPI();
+                    JSONObject jsonO = open.getJSONWeather(getBaseContext(), locality);
 
-                temperature = jsonOMain.getDouble("temp");
-                minTemp = jsonOMain.getDouble("temp_min");
-                maxTemp = jsonOMain.getDouble("temp_max");
-                weatherDescription = jsonOWeather.getString("main");
+                    JSONObject jsonOMain = jsonO.getJSONObject("main");
+                    JSONArray jsonOWeatherArray = jsonO.getJSONArray("weather");
+                    JSONObject jsonOWeather = jsonOWeatherArray.getJSONObject(0);
+
+                    temperature = jsonOMain.getDouble("temp");
+                    minTemp = jsonOMain.getDouble("temp_min");
+                    maxTemp = jsonOMain.getDouble("temp_max");
+                    weatherDescription = jsonOWeather.getString("main");
+                    weatherIcon = jsonOWeather.getString("icon");
+                    String iconURL = "http://openweathermap.org/img/wn/" + weatherIcon + "@2x.png";
+
+                    //ICON
+                    ImageView imgIcon = findViewById(R.id.imgIcon);
+                    Picasso.get().load(iconURL).into(imgIcon);
+                }
 
                 Log.d("GPS LISTENER", temperature + " / " + minTemp + " / " + maxTemp);
             } catch (IOException e) {
@@ -169,6 +202,7 @@ public class MainActivity extends AppCompatActivity {
                 URL url = new URL(String.format(URL_OPEN_WEATHER_MAP_API, locality));
                 HttpURLConnection httpConn = (HttpURLConnection)url.openConnection();
 
+                Log.d("M ACT/GETJSONWEATHER", url.toString());
                 httpConn.addRequestProperty("x-api-key", "04938ac2bc4b113ab61c91062e68a3d9");
                 BufferedReader bufReader = new BufferedReader(new InputStreamReader(httpConn.getInputStream()));
 
