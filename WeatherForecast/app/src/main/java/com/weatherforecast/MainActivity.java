@@ -117,9 +117,7 @@ public class MainActivity extends AppCompatActivity {
             TextView txtLabelTempMax = (TextView) findViewById(R.id.txtMax);
             TextView txtLabelWeather = (TextView) findViewById(R.id.txtWeather);
 
-
-
-              Log.d("GPS LISTENER", "LAT / LNG: " + latitude + " / " + longitude);
+            Log.d("M ACT/ONLOCATIONCHANGE", "LAT / LNG: " + latitude + " / " + longitude);
             Geocoder geocoder = new Geocoder(getBaseContext(), Locale.getDefault());
             List<Address> addressList;
 
@@ -127,9 +125,17 @@ public class MainActivity extends AppCompatActivity {
                 //addressList = geocoder.getFromLocation(37.42279, -122.08506, 1);
                 addressList = geocoder.getFromLocation(latitude, longitude, 1);
 
+                Log.d("M ACT/ONLOCATIONCHANGE", "addressList.size(): " + addressList.size());
+
                 if (addressList.size() > 0) {
-                    locality = addressList.get(0).getLocality();
-                    Log.d("GPS LISTENER", locality);
+                    Log.d("M ACT/ONLOCATIONCHANGE", addressList.toString());
+
+                    if (addressList.get(0).getLocality() == null)
+                        locality = addressList.get(0).getSubAdminArea();
+                    else
+                        locality = addressList.get(0).getLocality();
+
+                    Log.d("M ACT/ONLOCATIONCHANGE", locality);
                 }
 
                 OpenWeatherAPI open = new OpenWeatherAPI();
@@ -189,15 +195,19 @@ public class MainActivity extends AppCompatActivity {
                 URL url = new URL(String.format(URL_OPEN_WEATHER_MAP_API, locality));
                 HttpURLConnection httpConn = (HttpURLConnection)url.openConnection();
 
+                Log.d("M ACT/GETJSONWEATHER", url.toString());
                 httpConn.addRequestProperty("x-api-key", "04938ac2bc4b113ab61c91062e68a3d9");
                 BufferedReader bufReader = new BufferedReader(new InputStreamReader(httpConn.getInputStream()));
 
+                Log.d("M ACT/GETJSONWEATHER", "AQUI-2");
                 StringBuffer json = new StringBuffer(1024);
                 String singleLine = "";
 
+                Log.d("M ACT/GETJSONWEATHER", "AQUI-3");
                 while ((singleLine = bufReader.readLine()) != null)
                     json.append(singleLine).append("\n");
 
+                Log.d("M ACT/GETJSONWEATHER", "AQUI-4");
                 Log.d("M ACT/GETJSONWEATHER", "JSON: " + json);
                 bufReader.close();
                 JSONObject jObject = new JSONObject(json.toString());
