@@ -1,0 +1,6 @@
+Android Weather
+Key:
+6b6d7619d92d3b9f886c3e1dd14d2a22
+
+Secret:
+1216146c5acb2383
