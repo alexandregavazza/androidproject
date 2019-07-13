@@ -50,8 +50,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
-
         if (android.os.Build.VERSION.SDK_INT > 9)
         {
             StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
@@ -152,12 +150,9 @@ public class MainActivity extends AppCompatActivity {
                 weatherIcon = jsonOWeather.getString("icon");
                 String iconURL = "http://openweathermap.org/img/wn/"+weatherIcon+"@2x.png";
 
-
                 //ICON
                 ImageView imgIcon = findViewById(R.id.imgIcon);
                 Picasso.get().load(iconURL).into(imgIcon);
-
-
 
                 Log.d("GPS LISTENER", temperature + " / " + minTemp + " / " + maxTemp);
             } catch (IOException e) {
@@ -199,15 +194,12 @@ public class MainActivity extends AppCompatActivity {
                 httpConn.addRequestProperty("x-api-key", "04938ac2bc4b113ab61c91062e68a3d9");
                 BufferedReader bufReader = new BufferedReader(new InputStreamReader(httpConn.getInputStream()));
 
-                Log.d("M ACT/GETJSONWEATHER", "AQUI-2");
                 StringBuffer json = new StringBuffer(1024);
                 String singleLine = "";
 
-                Log.d("M ACT/GETJSONWEATHER", "AQUI-3");
                 while ((singleLine = bufReader.readLine()) != null)
                     json.append(singleLine).append("\n");
 
-                Log.d("M ACT/GETJSONWEATHER", "AQUI-4");
                 Log.d("M ACT/GETJSONWEATHER", "JSON: " + json);
                 bufReader.close();
                 JSONObject jObject = new JSONObject(json.toString());
