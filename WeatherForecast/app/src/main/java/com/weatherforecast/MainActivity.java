@@ -146,24 +146,45 @@ public class MainActivity extends AppCompatActivity {
 
                 Log.d("M ACT/ONLOCATIONCHANGE", "VALIDLOCATION: " + validLocation);
 
+                if (locality == null) {
+                    validLocation = false;
+                    locality = "[NO LOCATION]";
+                }
+
                 if (validLocation) {
                     OpenWeatherAPI open = new OpenWeatherAPI();
+
+                    // Some cities come with 'City' in the locality property and the OpenWeatherAPI do not find it
+                    // To fix this problem we removed the 'city'
+                    if (locality.indexOf("City") != -1)
+                        locality = locality.replace(" City", "");
+
+                    locality = locality.replace("'", "");
+                    Log.d("M ACT/ONLOCATIONCHANGE", "Final location: " + locality);
+
                     JSONObject jsonO = open.getJSONWeather(getBaseContext(), locality);
 
-                    JSONObject jsonOMain = jsonO.getJSONObject("main");
-                    JSONArray jsonOWeatherArray = jsonO.getJSONArray("weather");
-                    JSONObject jsonOWeather = jsonOWeatherArray.getJSONObject(0);
+                    if (jsonO == null)
+                        locality = "[LOCATION NOT FOUND]";
+                    else {
+                        Log.d("M ACT/ONLOCATIONCHANGE", "jsonO: " + jsonO.toString());
 
-                    temperature = jsonOMain.getDouble("temp");
-                    minTemp = jsonOMain.getDouble("temp_min");
-                    maxTemp = jsonOMain.getDouble("temp_max");
-                    weatherDescription = jsonOWeather.getString("main");
-                    weatherIcon = jsonOWeather.getString("icon");
-                    String iconURL = "http://openweathermap.org/img/wn/" + weatherIcon + "@2x.png";
+                        JSONObject jsonOMain = jsonO.getJSONObject("main");
 
-                    //ICON
-                    ImageView imgIcon = findViewById(R.id.imgIcon);
-                    Picasso.get().load(iconURL).into(imgIcon);
+                        JSONArray jsonOWeatherArray = jsonO.getJSONArray("weather");
+                        JSONObject jsonOWeather = jsonOWeatherArray.getJSONObject(0);
+
+                        temperature = jsonOMain.getDouble("temp");
+                        minTemp = jsonOMain.getDouble("temp_min");
+                        maxTemp = jsonOMain.getDouble("temp_max");
+                        weatherDescription = jsonOWeather.getString("main");
+                        weatherIcon = jsonOWeather.getString("icon");
+                        String iconURL = "http://openweathermap.org/img/wn/" + weatherIcon + "@2x.png";
+
+                        //ICON
+                        ImageView imgIcon = findViewById(R.id.imgIcon);
+                        Picasso.get().load(iconURL).into(imgIcon);
+                    }
                 }
 
                 Log.d("GPS LISTENER", temperature + " / " + minTemp + " / " + maxTemp);
