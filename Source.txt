@@ -28,3 +28,10 @@ ICON
 
 GET LAT LNG
 	https://latitudelongitude.org/br/sao-jose-dos-campos/
+	https://idratherbewriting.com/learnapidoc/docapis_flickr_example.html
+
+FLICKR
+	https://www.flickr.com/services/api/auth.oauth.html
+	https://www.flickr.com/groups/51035612836@N01/discuss/72157634214871031/
+	https://www.flickr.com/services/api/flickr.people.getPhotos.htm
+	https://www.flickr.com/services/api/misc.urls.html
