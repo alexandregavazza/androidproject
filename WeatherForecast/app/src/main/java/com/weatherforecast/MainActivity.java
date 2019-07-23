@@ -9,6 +9,7 @@ import android.location.Geocoder;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
+import android.media.Image;
 import android.os.AsyncTask;
 import android.os.StrictMode;
 import android.provider.Settings;
@@ -16,10 +17,13 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.loopj.android.http.AsyncHttpClient;
+import com.loopj.android.http.AsyncHttpResponseHandler;
 import com.squareup.picasso.Picasso;
 import com.squareup.picasso.PicassoProvider;
 
@@ -38,11 +42,13 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
 
+import cz.msebera.android.httpclient.Header;
+
 import static android.location.LocationManager.GPS_PROVIDER;
+
 
 public class MainActivity extends AppCompatActivity {
     private TextView txtLocation;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -102,6 +108,7 @@ public class MainActivity extends AppCompatActivity {
         public Double maxTemp = 0.0;
         public String weatherDescription = "";
         public String weatherIcon = "";
+        public String weatherDetail = "";
 
         @Override
         public void onLocationChanged(Location location) {
@@ -179,6 +186,7 @@ public class MainActivity extends AppCompatActivity {
                         maxTemp = jsonOMain.getDouble("temp_max");
                         weatherDescription = jsonOWeather.getString("main");
                         weatherIcon = jsonOWeather.getString("icon");
+                        weatherDetail = jsonOWeather.getString("description");
                         String iconURL = "http://openweathermap.org/img/wn/" + weatherIcon + "@2x.png";
 
                         //ICON
@@ -201,6 +209,17 @@ public class MainActivity extends AppCompatActivity {
                 txtLabelWeather.setText(weatherDescription);
             }
 
+            View someView = findViewById(R.id.imageView);
+            View root = someView.getRootView();
+
+            ImageView img2 = (ImageView)findViewById(R.id.imageView2);
+            Picasso.get()
+                    .load("https://source.unsplash.com/1600x900/?" + locality + ",city," + weatherDetail)
+                    .resize(450, 450)
+                    .centerCrop()
+                    .into((ImageView) root);
+
+            Log.d("M ACT/ONLOCATIONCHANGE", "mensagem 0");
             Log.d("M ACT/ONLOCATIONCHANGE", "TERMINATED...");
         }
 
