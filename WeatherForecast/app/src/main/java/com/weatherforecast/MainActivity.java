@@ -105,6 +105,7 @@ public class MainActivity extends AppCompatActivity {
         public double latitude = 0;
         public double longitude = 0;
         public String locality = "";
+        public String country = "";
 
         public Double temperature = 0.0;
         public Double minTemp = 0.0;
@@ -127,6 +128,7 @@ public class MainActivity extends AppCompatActivity {
 
             boolean validLocation = false;
             locality = "[NO LOCATION]";
+            country  = "[NO LOCATION]";
 
             Log.d("M ACT/ONLOCATIONCHANGE", "LAT / LNG: " + latitude + " / " + longitude);
             Geocoder geocoder = new Geocoder(getBaseContext(), Locale.getDefault());
@@ -144,10 +146,12 @@ public class MainActivity extends AppCompatActivity {
                     if (addressList.get(0).getSubAdminArea() != null || addressList.get(0).getLocality() != null) {
                         if (addressList.get(0).getLocality() != null) {
                             locality = addressList.get(0).getLocality();
+                            country  = addressList.get(0).getCountryName();
                             Log.d("M ACT/ONLOCATIONCHANGE", "SUB-ADMIN_AREA: " + locality);
                             validLocation = true;
                         } else if (addressList.get(0).getSubAdminArea() != null) {
                             locality = addressList.get(0).getSubAdminArea();
+                            country  = addressList.get(0).getCountryName();
                             Log.d("M ACT/ONLOCATIONCHANGE", "LOCALITY: " + locality);
                             validLocation = true;
                         }
@@ -212,7 +216,9 @@ public class MainActivity extends AppCompatActivity {
                 txtLabelWeather.setText(weatherDescription);
             }
 
-            String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + ",city," + weatherDetail;
+            String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city";
+            //String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city," + weatherDetail;
+
             Log.d("M ACT/ONLOCATIONCHANGE", unplashURL);
             Picasso.get()
                     .load(unplashURL)
