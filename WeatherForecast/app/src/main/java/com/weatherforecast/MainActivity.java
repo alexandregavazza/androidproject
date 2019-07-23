@@ -4,6 +4,9 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.location.Address;
 import android.location.Geocoder;
 import android.location.Location;
@@ -11,21 +14,24 @@ import android.location.LocationListener;
 import android.location.LocationManager;
 import android.media.Image;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.StrictMode;
 import android.provider.Settings;
+import android.support.annotation.RequiresApi;
+import android.support.constraint.ConstraintLayout;
 import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.loopj.android.http.AsyncHttpClient;
-import com.loopj.android.http.AsyncHttpResponseHandler;
 import com.squareup.picasso.Picasso;
 import com.squareup.picasso.PicassoProvider;
+import com.squareup.picasso.Target;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -42,10 +48,7 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
 
-import cz.msebera.android.httpclient.Header;
-
 import static android.location.LocationManager.GPS_PROVIDER;
-
 
 public class MainActivity extends AppCompatActivity {
     private TextView txtLocation;
@@ -209,17 +212,29 @@ public class MainActivity extends AppCompatActivity {
                 txtLabelWeather.setText(weatherDescription);
             }
 
-            View someView = findViewById(R.id.imageView);
-            View root = someView.getRootView();
-
-            ImageView img2 = (ImageView)findViewById(R.id.imageView2);
+            String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + ",city," + weatherDetail;
+            Log.d("M ACT/ONLOCATIONCHANGE", unplashURL);
             Picasso.get()
-                    .load("https://source.unsplash.com/1600x900/?" + locality + ",city," + weatherDetail)
-                    .resize(450, 450)
-                    .centerCrop()
-                    .into((ImageView) root);
+                    .load(unplashURL)
+                    .into(new Target() {
+                        @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
+                        @Override
+                        public void onBitmapLoaded(Bitmap bitmap, Picasso.LoadedFrom from) {
+                            ConstraintLayout consLayout = (ConstraintLayout) findViewById(R.id.weatherLayout);
+                            consLayout.setBackground(new BitmapDrawable(bitmap));
+                        }
 
-            Log.d("M ACT/ONLOCATIONCHANGE", "mensagem 0");
+                        @Override
+                        public void onBitmapFailed(Exception e, Drawable errorDrawable) {
+
+                        }
+
+                        @Override
+                        public void onPrepareLoad(Drawable placeHolderDrawable) {
+
+                        }
+                    });
+
             Log.d("M ACT/ONLOCATIONCHANGE", "TERMINATED...");
         }
 
