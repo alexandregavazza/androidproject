@@ -214,44 +214,51 @@ public class MainActivity extends AppCompatActivity {
                 txtLabelTempMin.setText(String.format("%.0f", minTemp) + "°C");
                 txtLabelTempMax.setText(String.format("%.0f", maxTemp) + "°C");
                 txtLabelWeather.setText(weatherDescription);
+
+                String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city";
+                //String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city," + weatherDetail;
+
+                Log.d("M ACT/ONLOCATIONCHANGE", unplashURL);
+                Picasso.get()
+                        .load(unplashURL)
+                        .into(new Target() {
+                            @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
+                            @Override
+                            public void onBitmapLoaded(Bitmap bitmap, Picasso.LoadedFrom from) {
+                                ConstraintLayout consLayout = (ConstraintLayout) findViewById(R.id.weatherLayout);
+                                consLayout.setBackground(new BitmapDrawable(bitmap));
+                                Log.d("M ACT/ONLOCATIONCHANGE", "Image loaded!");
+                            }
+
+                            @Override
+                            public void onBitmapFailed(Exception e, Drawable errorDrawable) {
+                                Log.d("M ACT/ONLOCATIONCHANGE", "Image failed to load!");
+                            }
+
+                            @Override
+                            public void onPrepareLoad(Drawable placeHolderDrawable) {
+
+                            }
+                        });
             }
-
-            String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city";
-            //String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city," + weatherDetail;
-
-            Log.d("M ACT/ONLOCATIONCHANGE", unplashURL);
-            Picasso.get()
-                    .load(unplashURL)
-                    .into(new Target() {
-                        @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
-                        @Override
-                        public void onBitmapLoaded(Bitmap bitmap, Picasso.LoadedFrom from) {
-                            ConstraintLayout consLayout = (ConstraintLayout) findViewById(R.id.weatherLayout);
-                            consLayout.setBackground(new BitmapDrawable(bitmap));
-                        }
-
-                        @Override
-                        public void onBitmapFailed(Exception e, Drawable errorDrawable) {
-
-                        }
-
-                        @Override
-                        public void onPrepareLoad(Drawable placeHolderDrawable) {
-
-                        }
-                    });
 
             Log.d("M ACT/ONLOCATIONCHANGE", "TERMINATED...");
         }
 
         @Override
-        public void onStatusChanged(String s, int i, Bundle bundle) { }
+        public void onStatusChanged(String s, int i, Bundle bundle) {
+            Log.d("M ACT/ONLOCATIONCHANGE", "onStatusChanged...");
+        }
 
         @Override
-        public void onProviderEnabled(String s) { }
+        public void onProviderEnabled(String s) {
+            Log.d("M ACT/ONLOCATIONCHANGE", "onProviderEnabled...");
+        }
 
         @Override
-        public void onProviderDisabled(String s) { }
+        public void onProviderDisabled(String s) {
+            Log.d("M ACT/ONLOCATIONCHANGE", "onProviderDisabled...");
+        }
     }
 
     public class OpenWeatherAPI {
