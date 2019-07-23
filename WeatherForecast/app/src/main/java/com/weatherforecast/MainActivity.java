@@ -16,6 +16,7 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -57,6 +58,17 @@ public class MainActivity extends AppCompatActivity {
         }
 
         txtLocation = (TextView) findViewById(R.id.txtLocation);
+
+        //Add new cities
+        ImageView imgFindCity = (ImageView) findViewById(R.id.imgFindCity);
+        imgFindCity.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, ChooseCity.class));
+            }
+        });
+
+
 
         LocationManager locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         LocationListener GPSLocationListener = new GPSLocationListener();
@@ -102,6 +114,8 @@ public class MainActivity extends AppCompatActivity {
         public Double maxTemp = 0.0;
         public String weatherDescription = "";
         public String weatherIcon = "";
+
+
 
         @Override
         public void onLocationChanged(Location location) {

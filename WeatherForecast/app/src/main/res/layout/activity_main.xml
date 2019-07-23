@@ -81,7 +81,7 @@
         android:textColor="@color/colorAccent"
         android:textSize="72sp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/imgAdmin"
+        app:layout_constraintEnd_toStartOf="@+id/imgFindCity"
         app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
         tools:fontFamily="@font/@tools:sample/full_names" />
@@ -107,7 +107,7 @@
         app:layout_constraintVertical_bias="0.012" />
 
     <ImageView
-        android:id="@+id/imgAdmin"
+        android:id="@+id/imgFindCity"
         android:layout_width="63dp"
         android:layout_height="52dp"
         android:layout_marginEnd="16dp"
