@@ -35,21 +35,18 @@ public class FindCity extends AppCompatActivity {
         });
     }
     public void AddData(){
-     btnAddCity.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+
                 String city_name ="Rio de Janeiro";
                 String Lat_loc="999";
-                String Long_loc=""888";
-                boolean isInserted =  myDB.insertData(txtNameLoc.getText().toString(),txtLatLocation.getText().toString(),txtLongLocation.getText().toString());
+                String Long_loc="888";
+                boolean isInserted =  myDB.insertData(city_name,Lat_loc,Long_loc);
                 if(isInserted==true){
-                    Toast.makeText(MainActivity.this, "Data Inserted", Toast.LENGTH_LONG).show();
+                    Toast.makeText(FindCity.this, "Data Inserted", Toast.LENGTH_LONG).show();
                 }
                 else{
-                    Toast.makeText(MainActivity.this, "Data NOT Inserted", Toast.LENGTH_LONG).show();
+                    Toast.makeText(FindCity.this, "Data NOT Inserted", Toast.LENGTH_LONG).show();
                 }
             }
-        });
-    }
+         }
 
 }
