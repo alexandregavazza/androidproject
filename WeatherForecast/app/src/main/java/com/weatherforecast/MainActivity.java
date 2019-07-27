@@ -52,6 +52,17 @@ import static android.location.LocationManager.GPS_PROVIDER;
 
 public class MainActivity extends AppCompatActivity {
     private TextView txtLocation;
+    public double latitude = 0;
+    public double longitude = 0;
+    public String locality = "";
+    public String country = "";
+
+    public Double temperature = 0.0;
+    public Double minTemp = 0.0;
+    public Double maxTemp = 0.0;
+    public String weatherDescription = "";
+    public String weatherIcon = "";
+    public String weatherDetail = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,8 +86,6 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(MainActivity.this, ChooseCity.class));
             }
         });
-
-
 
         LocationManager locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         LocationListener GPSLocationListener = new GPSLocationListener();
@@ -109,24 +118,9 @@ public class MainActivity extends AppCompatActivity {
         }
 
         Log.d("M ACT/ONCREATE", "TERMINATED...");
-
     }
 
     public class GPSLocationListener implements LocationListener {
-        public double latitude = 0;
-        public double longitude = 0;
-        public String locality = "";
-        public String country = "";
-
-        public Double temperature = 0.0;
-        public Double minTemp = 0.0;
-        public Double maxTemp = 0.0;
-        public String weatherDescription = "";
-        public String weatherIcon = "";
-        public String weatherDetail = "";
-
-
-
         @Override
         public void onLocationChanged(Location location) {
             Log.d("M ACT/ONLOCATIONCHANGE", "CALLING...");
@@ -231,7 +225,6 @@ public class MainActivity extends AppCompatActivity {
                 String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city";
                 //String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city," + weatherDetail;
 
-                Log.d("M ACT/ONLOCATIONCHANGE", unplashURL);
                 Picasso.get()
                         .load(unplashURL)
                         .into(new Target() {
@@ -253,6 +246,7 @@ public class MainActivity extends AppCompatActivity {
 
                             }
                         });
+                Log.d("M ACT/ONLOCATIONCHANGE", unplashURL);
             }
 
             Log.d("M ACT/ONLOCATIONCHANGE", "TERMINATED...");
@@ -309,5 +303,134 @@ public class MainActivity extends AppCompatActivity {
             Log.d("M ACT/GETJSONWEATHER", "TERMINATED...");
             return null;
         }
+    }
+
+    public void UpdateLocation()
+    {
+        /*Log.d("M ACT/UpdateLocation", "CALLING...");
+
+        // LABELS
+        TextView txtLabelTemp = (TextView) findViewById(R.id.txtActualTemp);
+        TextView txtLabelTempMin = (TextView) findViewById(R.id.txtMin);
+        TextView txtLabelTempMax = (TextView) findViewById(R.id.txtMax);
+        TextView txtLabelWeather = (TextView) findViewById(R.id.txtWeather);
+
+        boolean validLocation = false;
+        locality = "[NO LOCATION]";
+        country  = "[NO LOCATION]";
+
+        Log.d("M ACT/ONLOCATIONCHANGE", "LAT / LNG: " + latitude + " / " + longitude);
+        Geocoder geocoder = new Geocoder(getBaseContext(), Locale.getDefault());
+        List<Address> addressList;
+
+        try {
+            //addressList = geocoder.getFromLocation(37.42279, -122.08506, 1);
+            addressList = geocoder.getFromLocation(latitude, longitude, 1);
+
+            Log.d("M ACT/ONLOCATIONCHANGE", "addressList.size(): " + addressList.size());
+
+            if (addressList.size() > 0) {
+                Log.d("M ACT/ONLOCATIONCHANGE", addressList.toString());
+
+                if (addressList.get(0).getSubAdminArea() != null || addressList.get(0).getLocality() != null) {
+                    if (addressList.get(0).getLocality() != null) {
+                        locality = addressList.get(0).getLocality();
+                        country  = addressList.get(0).getCountryName();
+                        Log.d("M ACT/ONLOCATIONCHANGE", "SUB-ADMIN_AREA: " + locality);
+                        validLocation = true;
+                    } else if (addressList.get(0).getSubAdminArea() != null) {
+                        locality = addressList.get(0).getSubAdminArea();
+                        country  = addressList.get(0).getCountryName();
+                        Log.d("M ACT/ONLOCATIONCHANGE", "LOCALITY: " + locality);
+                        validLocation = true;
+                    }
+                }
+            }
+
+            Log.d("M ACT/ONLOCATIONCHANGE", "VALIDLOCATION: " + validLocation);
+
+            if (locality == null) {
+                validLocation = false;
+                locality = "[NO LOCATION]";
+            }
+
+            if (validLocation) {
+                OpenWeatherAPI open = new OpenWeatherAPI();
+
+                // Some cities come with 'City' in the locality property and the OpenWeatherAPI do not find it
+                // To fix this problem we removed the 'city'
+                if (locality.indexOf("City") != -1)
+                    locality = locality.replace(" City", "");
+
+                locality = locality.replace("'", "");
+                Log.d("M ACT/ONLOCATIONCHANGE", "Final location: " + locality);
+
+                JSONObject jsonO = open.getJSONWeather(getBaseContext(), locality);
+
+                if (jsonO == null)
+                    locality = "[LOCATION NOT FOUND]";
+                else {
+                    Log.d("M ACT/ONLOCATIONCHANGE", "jsonO: " + jsonO.toString());
+
+                    JSONObject jsonOMain = jsonO.getJSONObject("main");
+
+                    JSONArray jsonOWeatherArray = jsonO.getJSONArray("weather");
+                    JSONObject jsonOWeather = jsonOWeatherArray.getJSONObject(0);
+
+                    temperature = jsonOMain.getDouble("temp");
+                    minTemp = jsonOMain.getDouble("temp_min");
+                    maxTemp = jsonOMain.getDouble("temp_max");
+                    weatherDescription = jsonOWeather.getString("main");
+                    weatherIcon = jsonOWeather.getString("icon");
+                    weatherDetail = jsonOWeather.getString("description");
+                    String iconURL = "http://openweathermap.org/img/wn/" + weatherIcon + "@2x.png";
+
+                    //ICON
+                    ImageView imgIcon = findViewById(R.id.imgIcon);
+                    Picasso.get().load(iconURL).into(imgIcon);
+                }
+            }
+
+            Log.d("GPS LISTENER", temperature + " / " + minTemp + " / " + maxTemp);
+        } catch (IOException e) {
+            Log.d("GPS LISTENER", e.getMessage());
+        } catch (JSONException e) {
+            Log.d("GPS LISTENER", e.getMessage());
+        } finally {
+            txtLocation.setText(locality);
+
+            txtLabelTemp.setText(String.format("%.0f", temperature) + "°C");
+            txtLabelTempMin.setText(String.format("%.0f", minTemp) + "°C");
+            txtLabelTempMax.setText(String.format("%.0f", maxTemp) + "°C");
+            txtLabelWeather.setText(weatherDescription);
+
+            String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city";
+            //String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city," + weatherDetail;
+
+            Log.d("M ACT/ONLOCATIONCHANGE", unplashURL);
+            Picasso.get()
+                    .load(unplashURL)
+                    .into(new Target() {
+                        @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
+                        @Override
+                        public void onBitmapLoaded(Bitmap bitmap, Picasso.LoadedFrom from) {
+                            ConstraintLayout consLayout = (ConstraintLayout) findViewById(R.id.weatherLayout);
+                            consLayout.setBackground(new BitmapDrawable(bitmap));
+                            Log.d("M ACT/ONLOCATIONCHANGE", "Image loaded!");
+                        }
+
+                        @Override
+                        public void onBitmapFailed(Exception e, Drawable errorDrawable) {
+                            Log.d("M ACT/ONLOCATIONCHANGE", "Image failed to load!");
+                        }
+
+                        @Override
+                        public void onPrepareLoad(Drawable placeHolderDrawable) {
+
+                        }
+                    });
+        }
+
+        Log.d("M ACT/ONLOCATIONCHANGE", "TERMINATED...");*/
     }
 }
