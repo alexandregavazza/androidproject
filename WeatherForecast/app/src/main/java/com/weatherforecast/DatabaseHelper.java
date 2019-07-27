@@ -13,6 +13,7 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
     private static final String Col_2 = "name_loc";
     private static final String Col_3 = "lat_loc";
     private static final String Col_4 = "long_loc";
+    //countrycode
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, 1);
