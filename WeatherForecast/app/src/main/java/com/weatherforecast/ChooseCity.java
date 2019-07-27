@@ -9,11 +9,14 @@ import android.widget.Button;
 import android.widget.Toast;
 
 public class ChooseCity extends AppCompatActivity {
-    public Button btnDeleteCity = (Button) findViewById(R.id.btnDeleteCity);
+    private Button _btnDeleteCity;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_city);
+
+        _btnDeleteCity = (Button) findViewById(R.id.btnDeleteCity);
+
         Button btnBack = (Button) findViewById(R.id.btnBack);
         Button btnNewCity = (Button) findViewById(R.id.btnNewCity);
 
@@ -31,7 +34,7 @@ public class ChooseCity extends AppCompatActivity {
                 finish();
             }
         });
-        btnDeleteCity.setOnClickListener(new View.OnClickListener() {
+        _btnDeleteCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
@@ -41,7 +44,7 @@ public class ChooseCity extends AppCompatActivity {
     }
 
     private void DeleteData() {
-        btnDeleteCity.setOnClickListener(new View.OnClickListener() {
+        _btnDeleteCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 /*Integer deletedRows = myDB.deleteData(editText_ID.getText().toString());
