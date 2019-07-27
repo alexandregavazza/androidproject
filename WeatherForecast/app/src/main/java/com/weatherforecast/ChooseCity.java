@@ -17,6 +17,7 @@ public class ChooseCity extends AppCompatActivity {
 
         _btnDeleteCity = (Button) findViewById(R.id.btnDeleteCity);
 
+        // testando
         Button btnBack = (Button) findViewById(R.id.btnBackMain);
         Button btnNewCity = (Button) findViewById(R.id.btnAddNewCity);
 
