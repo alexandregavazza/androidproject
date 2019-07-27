@@ -1,12 +1,10 @@
 package com.weatherforecast;
 
 import android.content.Intent;
-import android.database.sqlite.SQLiteDatabase;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.Toast;
 
 public class ChooseCity extends AppCompatActivity {
     public Button btnDeleteCity = (Button) findViewById(R.id.btnDeleteCity);
@@ -14,8 +12,9 @@ public class ChooseCity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_city);
-        Button btnBack = (Button) findViewById(R.id.btnBack);
-        Button btnNewCity = (Button) findViewById(R.id.btnNewCity);
+        Button btnBack = (Button) findViewById(R.id.btnBackMain);
+        Button btnNewCity = (Button) findViewById(R.id.btnAddCity);
+        //Button btnNewCity = (Button) findViewById(R.id.btnSearchCity);
 
         DeleteData();
 
