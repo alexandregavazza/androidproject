@@ -28,6 +28,7 @@ public class ChooseCity extends AppCompatActivity {
     private RadioButton rb;
 
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -47,41 +48,23 @@ public class ChooseCity extends AppCompatActivity {
         ll.removeAllViews();
         l2.removeAllViews();
 
-        //Add RadioGroup Button
-        l2.addView(rbg);
-
+        FillLocationsRecord();
 
         DeleteData();
-        FindNewCity();
 
-
-
-
-        /*
-        _btnAddNewCity.setOnClickListener(new View.OnClickListener() {
+        _btnSearchCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(ChooseCity.this, FindCity.class));
-            }
-        });*/
-        _btnBackMain.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
-        _btnDeleteCity.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String NewLocation = _txtNewLocation.getText().toString();
+                String NewLocation = "";
+                NewLocation = _txtNewLocation.getText().toString();
                 List<String> PossibleLocations = new ArrayList<String>();
-
                 PossibleLocations = GetPossibleLocationsa(NewLocation);
 
-                //Add RadioGroup Button
+                l2.removeAllViews();
                 l2.addView(rbg);
 
-                for (int f=0 ; f < PossibleLocations.size();  f++) {
+                //Feed ListView
+                for (int f=0 ; f < PossibleLocations.size(); f++) {
                     rb = new RadioButton(ChooseCity.this);
                     rb.setText(PossibleLocations.get(f));
                     rbg.addView(rb);
@@ -90,16 +73,37 @@ public class ChooseCity extends AppCompatActivity {
             }
         });
 
-    }
-
-    private void FindNewCity() {
-        _btnSearchCity.setOnClickListener(new View.OnClickListener() {
+        _btnBackMain.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                finish();
             }
         });
     }
+
+    private void FillLocationsRecord() {
+
+        LinearLayout ll3 = findViewById(R.id.Lresult);
+
+        List<String> SQLLocations = new ArrayList<String>();
+        SQLLocations = GetSQLLocations();
+        //Feed Second ListView
+        for (int i=0 ; i < SQLLocations.size(); i++) {
+            cb = new CheckBox(ChooseCity.this);
+            cb.setText(SQLLocations.get(i));
+            ll3.addView(cb);
+        }
+    }
+
+    private List<String> GetSQLLocations() {
+        ArrayList<String> CityList = new ArrayList<String>();
+        Toast.makeText(ChooseCity.this, "Lista criada", Toast.LENGTH_LONG).show();
+        CityList.add("1");
+        CityList.add("2");
+        CityList.add("3");
+        return CityList;
+    }
+
 
     private void DeleteData() {
         _btnDeleteCity.setOnClickListener(new View.OnClickListener() {
@@ -117,8 +121,9 @@ public class ChooseCity extends AppCompatActivity {
     }
 
     private ArrayList<String> GetPossibleLocationsa(String NewLocation ){
-
+        //Get Locations API returns an ArrayList
         ArrayList<String> CityList = new ArrayList<String>();
+        Toast.makeText(ChooseCity.this, "Lista criada", Toast.LENGTH_LONG).show();
         CityList.add(NewLocation+"1");
         CityList.add(NewLocation+"2");
         CityList.add(NewLocation+"3");

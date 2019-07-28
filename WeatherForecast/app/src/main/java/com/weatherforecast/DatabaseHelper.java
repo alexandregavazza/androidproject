@@ -13,7 +13,8 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
     private static final String Col_2 = "name_loc";
     private static final String Col_3 = "lat_loc";
     private static final String Col_4 = "long_loc";
-    //countrycode
+    private static final String Col_5 = "Country_loc";
+
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, 1);
@@ -22,7 +23,7 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("create table "+TABLE_NAME+"( ID INTEGER PRIMARY KEY AUTOINCREMENT, NAME_LOC TEXT, LAT_LOC TEXT, LONG_LOC TEXT)");
+        db.execSQL("create table "+TABLE_NAME+"( ID INTEGER PRIMARY KEY AUTOINCREMENT, NAME_LOC TEXT, LAT_LOC TEXT, LONG_LOC TEXT,COUNTRY_LOC TEXT )");
         Log.d("MyDB", "onCreate");
     }
 
@@ -33,15 +34,17 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
         onCreate(db);
     }
 
-    public boolean insertData(String name_loc, String lat_loc, String long_loc){
-        SQLiteDatabase db =  this.getWritableDatabase();
+    public boolean insertData(String ID_loc, String name_loc, String lat_loc, String long_loc, String country_loc){
+        SQLiteDatabase db = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put(Col_2, name_loc);
         contentValues.put(Col_3, lat_loc);
         contentValues.put(Col_4, long_loc);
+       // contentValues.put(Col_5, country_loc);
+
 
 //        db.insert(TABLE_NAME,null,contentValues);
-        long result =  db.insert(TABLE_NAME,null,contentValues);
+       long result =  db.insert(TABLE_NAME,null,contentValues);
         if (result == -1)
             return false;
         else
@@ -53,7 +56,7 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
         return res;
 
     }
-    public boolean updateData(String id,String name_loc, String lat_loc, String long_loc){
+    public boolean updateData(String id,String name_loc, String lat_loc, String long_loc, String countrycode){
         SQLiteDatabase db =  this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
 
@@ -61,6 +64,8 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
         contentValues.put(Col_2, name_loc);
         contentValues.put(Col_3, lat_loc);
         contentValues.put(Col_4, long_loc);
+        //contentValues.put(Col_5, countrycode);
+
 
         db.update(TABLE_NAME,contentValues,"ID = ?",new String[]{id});
         return true;
