@@ -5,11 +5,13 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Toast;
@@ -63,8 +65,17 @@ public class ChooseCity extends AppCompatActivity {
         _btnDeleteCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                int count = ll.getChildCount();
 
+                Log.d("ChooseCity/DELETE CITY", "Count: " + count);
+                for(int i=0; i<count; i++) {
 
+                    CheckBox chkCitySelected = (CheckBox) ll.getChildAt(i);
+                    Log.d("ChooseCity/DELETE CITY", (String) chkCitySelected.getText());
+                    //Log.d("ChooseCity/DELETE CITY", instanceof(chkCitySelected));
+                    Log.d("ChooseCity/DELETE CITY", String.valueOf(chkCitySelected.isChecked()));
+                    //do something with your child element
+                }
             }
         });
 
