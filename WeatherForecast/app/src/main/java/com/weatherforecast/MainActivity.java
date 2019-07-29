@@ -307,7 +307,7 @@ public class MainActivity extends AppCompatActivity {
 
     public void UpdateLocation()
     {
-        /*Log.d("M ACT/UpdateLocation", "CALLING...");
+        Log.d("M ACT/UpdateLocation", "CALLING...");
 
         // LABELS
         TextView txtLabelTemp = (TextView) findViewById(R.id.txtActualTemp);
@@ -319,7 +319,7 @@ public class MainActivity extends AppCompatActivity {
         locality = "[NO LOCATION]";
         country  = "[NO LOCATION]";
 
-        Log.d("M ACT/ONLOCATIONCHANGE", "LAT / LNG: " + latitude + " / " + longitude);
+        Log.d("M ACT/UpdateLocation", "LAT / LNG: " + latitude + " / " + longitude);
         Geocoder geocoder = new Geocoder(getBaseContext(), Locale.getDefault());
         List<Address> addressList;
 
@@ -431,6 +431,6 @@ public class MainActivity extends AppCompatActivity {
                     });
         }
 
-        Log.d("M ACT/ONLOCATIONCHANGE", "TERMINATED...");*/
+        Log.d("M ACT/ONLOCATIONCHANGE", "TERMINATED...");
     }
 }

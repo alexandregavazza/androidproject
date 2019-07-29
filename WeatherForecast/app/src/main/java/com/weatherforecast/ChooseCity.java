@@ -1,8 +1,10 @@
 package com.weatherforecast;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Color;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
@@ -132,9 +134,14 @@ public class ChooseCity extends AppCompatActivity {
 
         //Feed Second ListView
         for (int i=1 ; i < SQLLocations.size(); i=i+4) {//Add the four in four because I want to show only the City name!!!!!
-            cb = new CheckBox(ChooseCity.this);
+            cb = new CheckBox(this);
             cb.setId(i);
             cb.setText(SQLLocations.get(i));
+            //cb.setLinkTextColor(Color.parseColor("#ff0000"));
+            //cb.setTextColor(Color.parseColor("#ff8000"));
+            //cb.setTextAppearance(this, R.style.CheckBoxTheme);
+            //cb.setTextAppearance(this, R.style.Widget_AppCompat_Button_Colored);
+
             ll3.addView(cb);
             cb.setOnClickListener(new View.OnClickListener() {
                 @Override
