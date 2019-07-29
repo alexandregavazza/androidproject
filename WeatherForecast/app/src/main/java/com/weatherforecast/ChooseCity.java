@@ -30,6 +30,8 @@ public class ChooseCity extends AppCompatActivity {
     private RadioButton rb;
     private LinearLayout ll;
     private LinearLayout l2;
+    private List<String> SQLLocations = new ArrayList<String>();
+    private List<String> SelectedCity = new ArrayList<String>();
 
 
 
@@ -57,7 +59,14 @@ public class ChooseCity extends AppCompatActivity {
 
         AddLocation();
         FillLocationsRecord();
-        DeleteData();
+       // DeleteData();
+        _btnDeleteCity.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+
+            }
+        });
 
         _btnSearchCity.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -87,7 +96,6 @@ public class ChooseCity extends AppCompatActivity {
             }
         });
     }
-
     private void AddLocation() {
         _btnAddNewCity.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -103,63 +111,60 @@ public class ChooseCity extends AppCompatActivity {
             }
         });
     }
-
     private void FillLocationsRecord() {
 
         //Get Locations already in the database
 
-
-
         LinearLayout ll3 = findViewById(R.id.Lresult);
 
-        List<String> SQLLocations = new ArrayList<String>();
         SQLLocations = GetSQLLocationsSQL();
+
         //Feed Second ListView
-        for (int i=0 ; i < SQLLocations.size(); i++) {
+        for (int i=1 ; i < SQLLocations.size(); i=i+4) {//Add the four in four because I want to show only the City name!!!!!
             cb = new CheckBox(ChooseCity.this);
+            cb.setId(i);
             cb.setText(SQLLocations.get(i));
             ll3.addView(cb);
+            cb.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if(cb.isChecked()){
+                        SelectedCity.add(cb.getText().toString());
+                        Toast.makeText(ChooseCity.this, "Adicionou", Toast.LENGTH_LONG).show();
+
+                    }else{
+                        SelectedCity.add(cb.getText().toString());
+                        Toast.makeText(ChooseCity.this, "Retirou", Toast.LENGTH_LONG).show();
+
+                    }
+
+                }
+            });
+
+
         }
     }
-
-    private List<String> GetSQLLocationsSQL() {
-
-        //All Loctioons From SQLite
-        Cursor res = myDB.getAllData();
-        int DBsize=res.getCount();
-
-        ArrayList<String> CityList = new ArrayList<String>();
-        Toast.makeText(ChooseCity.this, "DBSize "+DBsize, Toast.LENGTH_LONG).show();
-        String testString = "";
-        int count = 1;
-        while(res.moveToNext()){
-            testString = "City :"+res.getString(1);
-            CityList.add(count+": "+testString);
-            //buffer.append("Name Location :"+res.getString(1)+"\n");
-            //buffer.append("Lat: "+res.getString(2)+"\n");
-            //buffer.append("Long : "+res.getString(3)+"\n\n");
-            count ++;
-        }
-
-        return CityList;
-    }
-
 
     private void DeleteData() {
-        _btnDeleteCity.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                /*Integer deletedRows = myDB.deleteData(editText_ID.getText().toString());
+
+                Toast.makeText(ChooseCity.this, "H  E  R  E", Toast.LENGTH_LONG).show();
+
+
+                //Check which cities are selected
+                int i = SQLLocations.size();
+                Toast.makeText(ChooseCity.this, i, Toast.LENGTH_LONG).show();
+
+
+
+               /* Integer deletedRows = myDB.deleteData(editText_ID.getText().toString());
 
                 if (deletedRows>0){Toast.makeText(ChooseCity.this, "Data Deleted", Toast.LENGTH_LONG).show();
                 }
                 else {
                     Toast.makeText(ChooseCity.this, "Data NOT Deleted", Toast.LENGTH_LONG).show();
                 }*/
-            }
-        });
-    }
 
+    }
     private ArrayList<String> GetPossibleLocationsAPI(String NewLocation ){
         //Get Locations from API returns an ArrayList
 
@@ -172,5 +177,32 @@ public class ChooseCity extends AppCompatActivity {
 
         return CityList;
 
+    }
+    private List<String> GetSQLLocationsSQL() {
+
+        //All Loctions From SQLite
+        Cursor res = myDB.getAllData();
+        int DBsize=res.getCount();
+
+        ArrayList<String> CityList = new ArrayList<String>();
+        Toast.makeText(ChooseCity.this, "DBSize "+DBsize, Toast.LENGTH_LONG).show();
+        String City = "";
+        int count = 1;
+        while(res.moveToNext()){
+
+            CityList.add(res.getString(0));
+            CityList.add(res.getString(1));
+            CityList.add(res.getString(2));
+            CityList.add(res.getString(3));
+
+//            City = "ID: "+res.getString(0)+ "City :"+res.getString(1);
+  //          CityList.add(count + ": " + City);
+            //buffer.append("Name Location :"+res.getString(1)+"\n");
+            //buffer.append("Lat: "+res.getString(2)+"\n");
+            //buffer.append("Long : "+res.getString(3)+"\n\n");
+            count ++;
+        }
+
+        return CityList;
     }
 }

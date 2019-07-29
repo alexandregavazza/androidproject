@@ -9,6 +9,7 @@ import android.util.Log;
 
 class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "location.db";
+
     private static final String TABLE_NAME = "location_table";
     private static final String Col_1 = "ID";
     private static final String Col_2 = "name_loc";
