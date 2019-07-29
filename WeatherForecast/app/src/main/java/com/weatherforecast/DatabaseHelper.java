@@ -7,22 +7,25 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
 
-class DatabaseHelper extends SQLiteOpenHelper { private static final String DATABASE_NAME = "location.db";
+class DatabaseHelper extends SQLiteOpenHelper {
+    private static final String DATABASE_NAME = "location.db";
+
     private static final String TABLE_NAME = "location_table";
     private static final String Col_1 = "ID";
     private static final String Col_2 = "name_loc";
     private static final String Col_3 = "lat_loc";
     private static final String Col_4 = "long_loc";
-    //countrycode
+    private static final String Col_5 = "Country_loc";
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, 1);
         //SQLiteDatabase db =  this.getWritableDatabase();
     }
 
+
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("create table "+TABLE_NAME+"( ID INTEGER PRIMARY KEY AUTOINCREMENT, NAME_LOC TEXT, LAT_LOC TEXT, LONG_LOC TEXT)");
+        db.execSQL("create table "+TABLE_NAME+"( ID INTEGER PRIMARY KEY AUTOINCREMENT, NAME_LOC TEXT, LAT_LOC TEXT, LONG_LOC TEXT,COUNTRY_LOC TEXT )");
         Log.d("MyDB", "onCreate");
     }
 
@@ -32,13 +35,13 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
         Log.d("MyDb","onUpgrade");
         onCreate(db);
     }
-
-    public boolean insertData(String name_loc, String lat_loc, String long_loc){
+    public boolean insertData(String name_loc, String lat_loc,String long_loc){
         SQLiteDatabase db =  this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put(Col_2, name_loc);
         contentValues.put(Col_3, lat_loc);
         contentValues.put(Col_4, long_loc);
+        //contentValues.put(Col_4, country_loc);
 
 //        db.insert(TABLE_NAME,null,contentValues);
         long result =  db.insert(TABLE_NAME,null,contentValues);
@@ -46,6 +49,7 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
             return false;
         else
             return true;
+
     }
     public Cursor getAllData(){
         SQLiteDatabase db =  this.getWritableDatabase();
@@ -53,6 +57,7 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
         return res;
 
     }
+
     public boolean updateData(String id,String name_loc, String lat_loc, String long_loc){
         SQLiteDatabase db =  this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
@@ -61,6 +66,7 @@ class DatabaseHelper extends SQLiteOpenHelper { private static final String DATA
         contentValues.put(Col_2, name_loc);
         contentValues.put(Col_3, lat_loc);
         contentValues.put(Col_4, long_loc);
+        //contentValues.put(Col_5, countrycode);
 
         db.update(TABLE_NAME,contentValues,"ID = ?",new String[]{id});
         return true;
