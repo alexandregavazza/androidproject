@@ -2,6 +2,7 @@ package com.weatherforecast;
 
 import android.content.Intent;
 import android.database.Cursor;
+import android.graphics.Color;
 import android.os.Build;
 import android.support.annotation.RequiresApi;
 import android.support.v7.app.AppCompatActivity;
@@ -236,6 +237,7 @@ public class ChooseCity extends AppCompatActivity {
                     rbg.addView(rb);
                 }
             }
+
         });
 
         // *** BACK MAIN CITY BUTTON *** //
@@ -250,9 +252,14 @@ public class ChooseCity extends AppCompatActivity {
         _btnAddNewCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //boolean isInserted =  myDB.insertData("Vancouver","49.263849","-123.1310", "CA");
+                boolean isInserted =  myDB.insertData("Vancouver","49.263849","-123.1310", "CA");
                 //boolean isInserted =  myDB.insertData("Toronto","43.70011","-79.4163", "CA");
-                boolean isInserted =  myDB.insertData("Rio de Janeiro","-22.90278","-43.2075", "BR");
+                //boolean isInserted =  myDB.insertData("Rio de Janeiro","-22.90278","-43.2075", "BR");
+                //boolean isInserted =  myDB.insertData("Salvador","-12.97111","-38.51083","BR");
+                //boolean isInserted =  myDB.insertData("São Paulo","-23.5475","-46.63611","BR");
+                //boolean isInserted =  myDB.insertData("Miami Beach","25.79065","-80.13005","US");
+                //boolean isInserted =  myDB.insertData("New York","40.71427","-74.00597","US");
+
 
                 Log.d("CHOOSE CITY/AddLocation", "isInserted: " + isInserted);
 
@@ -280,6 +287,8 @@ public class ChooseCity extends AppCompatActivity {
             cb.setText(SQLLocations.get(i).CityName());
             //cb.setLinkTextColor(Color.parseColor("#ff0000"));
             //cb.setTextColor(Color.parseColor("#ff8000"));
+            cb.setTextColor(Color.parseColor("#ffffff"));
+            cb.setTextSize(15);
             //cb.setTextAppearance(this, R.style.CheckBoxTheme);
             //cb.setTextAppearance(this, R.style.Widget_AppCompat_Button_Colored);
 
