@@ -45,17 +45,16 @@ class DatabaseHelper extends SQLiteOpenHelper {
 
 //        db.insert(TABLE_NAME,null,contentValues);
         long result =  db.insert(TABLE_NAME,null,contentValues);
+
         if (result == -1)
             return false;
         else
             return true;
-
     }
     public Cursor getAllData(){
         SQLiteDatabase db =  this.getWritableDatabase();
         Cursor res = db.rawQuery("select * from "+TABLE_NAME,null);
         return res;
-
     }
 
     public boolean updateData(String id,String name_loc, String lat_loc, String long_loc){
@@ -74,7 +73,8 @@ class DatabaseHelper extends SQLiteOpenHelper {
     }
     public Integer deleteData(String id){
         SQLiteDatabase db =  this.getWritableDatabase();
-        return db.delete(TABLE_NAME, "ID = ?",new String[]{id});
 
+        Log.d("DELETANDO...", id);
+        return db.delete(TABLE_NAME, "ID = ?",new String[]{id});
     }
 }

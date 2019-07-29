@@ -78,6 +78,19 @@ public class MainActivity extends AppCompatActivity {
 
         txtLocation = (TextView) findViewById(R.id.txtLocation);
 
+        // GET CURRENT WEATHER
+
+        Intent intentInfo = getIntent();
+        if(intentInfo != null && intentInfo.getExtras() != null) {
+            String cityId = intentInfo.getStringExtra("id");
+            String cityName = intentInfo.getStringExtra("name");
+            String cityLat = intentInfo.getStringExtra("lat");
+            String cityLng = intentInfo.getStringExtra("lng");
+
+            Log.d("M ACT/ONCREATE", "CURRENT DATA");
+            Log.d("M ACT/ONCREATE", cityId + " / " + cityName + " / " + cityLat + " / " + cityLng);
+        }
+
         //Add new cities
         ImageView imgFindCity = (ImageView) findViewById(R.id.imgFindCity);
         imgFindCity.setOnClickListener(new View.OnClickListener() {
