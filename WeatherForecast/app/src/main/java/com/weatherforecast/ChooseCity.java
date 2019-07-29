@@ -2,7 +2,6 @@ package com.weatherforecast;
 
 import android.content.Intent;
 import android.database.Cursor;
-import android.graphics.Color;
 import android.os.Build;
 import android.support.annotation.RequiresApi;
 import android.support.v7.app.AppCompatActivity;
@@ -17,12 +16,23 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Toast;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class ChooseCity extends AppCompatActivity {
+    private static final String URL_CITY_LIST_API = "http://geodb-free-service.wirefreethought.com/v1/geo/cities?limit=5&offset=0&namePrefix=%s";
+
     DatabaseHelper myDB;
     private Button _btnDeleteCity;
     private Button _btnBackMain;
@@ -36,7 +46,7 @@ public class ChooseCity extends AppCompatActivity {
     private LinearLayout ll;
     private LinearLayout l2;
     private ArrayList<City> SQLLocations = new ArrayList<>();
-
+    private ArrayList<City> cityList = new ArrayList<>();
 
     private class City
     {
@@ -173,7 +183,7 @@ public class ChooseCity extends AppCompatActivity {
                 int qtyCheckd = 0;
                 int lastIdChecked = -1;
 
-                for(int i = 0; i < count; i++) {
+                for (int i = 0; i < count; i++) {
                     CheckBox chkCitySelected = (CheckBox) ll.getChildAt(i);
 
                     Log.d("ChooseCity/VIEW WEATHER", (String) "ID: " + chkCitySelected.getId() + " / Label: " + chkCitySelected.getText());
@@ -185,14 +195,7 @@ public class ChooseCity extends AppCompatActivity {
                     }
                 }
 
-                City city = null;
-                for (int i = 0; i < SQLLocations.size(); i++) {
-                    if (SQLLocations.get(i).CityId() == lastIdChecked) {
-                        city = SQLLocations.get(i);
-                        break;
-                    }
-                }
-
+                City city = GetCityInArray(lastIdChecked, SQLLocations);
                 if (city != null)
                     Log.d("ChooseCity/VIEW WEATHER", city.CityName() + " / " + city.CityId() + " / " + city.Lat() + " / " + city.Lng());
                 else
@@ -222,22 +225,73 @@ public class ChooseCity extends AppCompatActivity {
         _btnSearchCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String NewLocation;
-                NewLocation = _txtNewLocation.getText().toString();
-                List<String> PossibleLocations = new ArrayList<String>();
-                PossibleLocations = GetPossibleLocationsAPI(NewLocation);
+                URL url = null;
 
-                l2.removeAllViews();
-                l2.addView(rbg);
+                try {
+                    Log.d("ChooseCity/SEARCH CITY", URL_CITY_LIST_API.toString());
+                    url = new URL(String.format(URL_CITY_LIST_API, _txtNewLocation.getText()));
 
-                //Feed ListView
-                for (int f = 0 ; f < PossibleLocations.size(); f++) {
-                    rb = new RadioButton(ChooseCity.this);
-                    rb.setText(PossibleLocations.get(f));
-                    rbg.addView(rb);
+                    HttpURLConnection httpConn = null;
+                    httpConn = (HttpURLConnection)url.openConnection();
+
+                    Log.d("ChooseCity/CITY-CONN", url.toString());
+                    BufferedReader bufReader = new BufferedReader(new InputStreamReader(httpConn.getInputStream()));
+
+                    StringBuffer json = new StringBuffer(1024);
+                    String singleLine = "";
+
+                    while ((singleLine = bufReader.readLine()) != null)
+                        json.append(singleLine).append("\n");
+
+                    Log.d("ChooseCity/CITY-LIST", json + "");
+                    bufReader.close();
+
+                    JSONObject jObject = new JSONObject(json.toString());
+                    int cityCount = Integer.parseInt(jObject.getJSONObject("metadata").getString("totalCount"));
+
+                    Log.d("M ACT/GETJSONWEATHER", "cityCount: " + cityCount);
+
+                    if (cityCount > 0)
+                    {
+                        //Log.d("M ACT/GETJSONWEATHER", "" + jObject.getJSONArray("data").get(0));
+
+                        cityList = new ArrayList<>();
+
+                        cityCount = (cityCount > 5 ? 5 : cityCount);
+
+                        for (int i = 0; i <= cityCount - 1; i++)
+                        {
+                            JSONObject jsonORoot = (JSONObject) jObject.getJSONArray("data").get(i);
+                            //Log.d("M ACT/GETJSONWEATHER", "" + jsonORoot);
+
+                            int cityId = jsonORoot.getInt("id");
+                            String cityName = jsonORoot.getString("city");
+                            Double cityLat = jsonORoot.getDouble("latitude");
+                            Double cityLng = jsonORoot.getDouble("longitude");
+
+                            City city = new City(cityId, cityName, cityLat, cityLng);
+                            cityList.add(city);
+
+                            Log.d("ChooseCity/CITY-ITEM", cityId + " / " + cityName + " / " + cityLat + " / " + cityLng);
+                        }
+
+                        l2.removeAllViews();
+                        rbg.removeAllViews();
+                        for (int i = 0 ; i < cityList.size(); i++) {
+                            rb = new RadioButton(ChooseCity.this);
+                            rb.setId(cityList.get(i).CityId());
+                            rb.setText(cityList.get(i).CityName());
+                            rbg.addView(rb);
+                        }
+
+                        l2.addView(rbg);
+                    }
+                    else
+                        Toast.makeText(ChooseCity.this, "City not found", Toast.LENGTH_LONG).show();
+                } catch (IOException | JSONException e) {
+                    Log.d("ChooseCity/CITY-ERR", "ERROR: " + e.getMessage());
                 }
             }
-
         });
 
         // *** BACK MAIN CITY BUTTON *** //
@@ -252,14 +306,29 @@ public class ChooseCity extends AppCompatActivity {
         _btnAddNewCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                boolean isInserted =  myDB.insertData("Vancouver","49.263849","-123.1310", "CA");
-                //boolean isInserted =  myDB.insertData("Toronto","43.70011","-79.4163", "CA");
-                //boolean isInserted =  myDB.insertData("Rio de Janeiro","-22.90278","-43.2075", "BR");
-                //boolean isInserted =  myDB.insertData("Salvador","-12.97111","-38.51083","BR");
-                //boolean isInserted =  myDB.insertData("São Paulo","-23.5475","-46.63611","BR");
-                //boolean isInserted =  myDB.insertData("Miami Beach","25.79065","-80.13005","US");
-                //boolean isInserted =  myDB.insertData("New York","40.71427","-74.00597","US");
+                City city = null;
 
+                for (int i = 0; i < rbg.getChildCount(); i++) {
+                    RadioButton radioSelectedCity = (RadioButton) rbg.getChildAt(i);
+
+                    if (radioSelectedCity.isChecked()) {
+                        Log.d("ChooseCity/AddLocation", "SELECTED CITY ID -> " + String.valueOf(radioSelectedCity.getId()));
+                        city = GetCityInArray(radioSelectedCity.getId(), cityList);
+                    }
+                }
+
+                boolean isInserted = false;
+
+                if (city != null) {
+                    Log.d("ChooseCity/AddLocation", "SELECTED CITY -> " + String.valueOf(city.CityName()));
+                    isInserted = myDB.insertData(city.CityName(), city.Lat(), city.Lng(), city.CountryCode());
+
+                    //isInserted =  myDB.insertData("Vancouver","49.263849","-123.1310", "CA");
+                    //isInserted =  myDB.insertData("Toronto","43.70011","-79.4163", "CA");
+                    //isInserted =  myDB.insertData("Rio de Janeiro","-22.90278","-43.2075", "BR");
+                }
+                else
+                    Log.d("ChooseCity/AddLocation", "SELECTED CITY -> NOT FOUND");
 
                 Log.d("CHOOSE CITY/AddLocation", "isInserted: " + isInserted);
 
@@ -287,8 +356,6 @@ public class ChooseCity extends AppCompatActivity {
             cb.setText(SQLLocations.get(i).CityName());
             //cb.setLinkTextColor(Color.parseColor("#ff0000"));
             //cb.setTextColor(Color.parseColor("#ff8000"));
-            cb.setTextColor(Color.parseColor("#ffffff"));
-            cb.setTextSize(15);
             //cb.setTextAppearance(this, R.style.CheckBoxTheme);
             //cb.setTextAppearance(this, R.style.Widget_AppCompat_Button_Colored);
 
@@ -306,6 +373,7 @@ public class ChooseCity extends AppCompatActivity {
 
         return CityList;
     }
+
     private ArrayList<City> GetSQLLocationsSQL() {
         //All Locations From SQLite
         Cursor res = myDB.getAllData();
@@ -325,5 +393,20 @@ public class ChooseCity extends AppCompatActivity {
         }
 
         return CityList;
+    }
+
+    private City GetCityInArray(int id, ArrayList<City> cityListToSearch)
+    {
+        City city = null;
+        for (int i = 0; i < cityListToSearch.size(); i++) {
+            Log.d("CHOOSE CITY/GetCityArr", "CityId: " + cityListToSearch.get(i).CityId());
+
+            if (cityListToSearch.get(i).CityId() == id) {
+                city = cityListToSearch.get(i);
+                break;
+            }
+        }
+
+        return city;
     }
 }
