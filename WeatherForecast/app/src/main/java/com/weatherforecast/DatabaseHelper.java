@@ -35,7 +35,7 @@ class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    public boolean insertData(String name_loc, String lat_loc,String long_loc, String country_loc){
+    public boolean insertData(String name_loc, Double lat_loc, Double long_loc, String country_loc){
         SQLiteDatabase db =  this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put(Col_2, name_loc);
@@ -56,7 +56,7 @@ class DatabaseHelper extends SQLiteOpenHelper {
         return res;
     }
 
-    public boolean updateData(String id,String name_loc, String lat_loc, String long_loc, String country_loc){
+    public boolean updateData(String id,String name_loc, Double lat_loc, Double long_loc, String country_loc){
         SQLiteDatabase db =  this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
 
