@@ -22,7 +22,6 @@ class DatabaseHelper extends SQLiteOpenHelper {
         //SQLiteDatabase db =  this.getWritableDatabase();
     }
 
-
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL("create table "+TABLE_NAME+"( ID INTEGER PRIMARY KEY AUTOINCREMENT, NAME_LOC TEXT, LAT_LOC TEXT, LONG_LOC TEXT,COUNTRY_LOC TEXT )");
@@ -35,15 +34,15 @@ class DatabaseHelper extends SQLiteOpenHelper {
         Log.d("MyDb","onUpgrade");
         onCreate(db);
     }
-    public boolean insertData(String name_loc, String lat_loc,String long_loc){
+
+    public boolean insertData(String name_loc, String lat_loc,String long_loc, String country_loc){
         SQLiteDatabase db =  this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put(Col_2, name_loc);
         contentValues.put(Col_3, lat_loc);
         contentValues.put(Col_4, long_loc);
-        //contentValues.put(Col_4, country_loc);
+        contentValues.put(Col_5, country_loc);
 
-//        db.insert(TABLE_NAME,null,contentValues);
         long result =  db.insert(TABLE_NAME,null,contentValues);
 
         if (result == -1)
@@ -57,7 +56,7 @@ class DatabaseHelper extends SQLiteOpenHelper {
         return res;
     }
 
-    public boolean updateData(String id,String name_loc, String lat_loc, String long_loc){
+    public boolean updateData(String id,String name_loc, String lat_loc, String long_loc, String country_loc){
         SQLiteDatabase db =  this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
 
@@ -65,7 +64,7 @@ class DatabaseHelper extends SQLiteOpenHelper {
         contentValues.put(Col_2, name_loc);
         contentValues.put(Col_3, lat_loc);
         contentValues.put(Col_4, long_loc);
-        //contentValues.put(Col_5, countrycode);
+        contentValues.put(Col_5, country_loc);
 
         db.update(TABLE_NAME,contentValues,"ID = ?",new String[]{id});
         return true;

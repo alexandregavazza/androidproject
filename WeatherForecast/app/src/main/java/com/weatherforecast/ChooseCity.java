@@ -1,10 +1,7 @@
 package com.weatherforecast;
 
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.Color;
 import android.os.Build;
 import android.support.annotation.RequiresApi;
 import android.support.v7.app.AppCompatActivity;
@@ -15,14 +12,14 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
-import java.util.function.Predicate;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class ChooseCity extends AppCompatActivity {
     DatabaseHelper myDB;
@@ -37,15 +34,15 @@ public class ChooseCity extends AppCompatActivity {
     private RadioButton rb;
     private LinearLayout ll;
     private LinearLayout l2;
-    private List<City> SQLLocations = new ArrayList<City>();
+    private ArrayList<City> SQLLocations = new ArrayList<>();
 
 
     private class City
     {
         private int _cityId;
         private String _cityName;
-        private String _lat;
-        private String _lng;
+        private Double _lat;
+        private Double _lng;
         private String _countryCode;
 
         public City(int cityId, String cityName)
@@ -54,7 +51,7 @@ public class ChooseCity extends AppCompatActivity {
             _cityName = cityName;
         }
 
-        public City(int cityId, String cityName, String lat, String lng)
+        public City(int cityId, String cityName, Double lat, Double lng)
         {
             _cityId = cityId;
             _cityName = cityName;
@@ -73,12 +70,12 @@ public class ChooseCity extends AppCompatActivity {
             return _cityName;
         }
 
-        public String Lat()
+        public Double Lat()
         {
             return _lat;
         }
 
-        public String Lng()
+        public Double Lng()
         {
             return _lng;
         }
@@ -98,12 +95,12 @@ public class ChooseCity extends AppCompatActivity {
             _cityName = cityName;
         }
 
-        public void Lat(String lat)
+        public void Lat(Double lat)
         {
             _lat = lat;
         }
 
-        public void Lng(String lng)
+        public void Lng(Double lng)
         {
             _lng = lng;
         }
@@ -137,7 +134,8 @@ public class ChooseCity extends AppCompatActivity {
 
         AddLocation();
         FillLocationsRecord();
-       // DeleteData();
+
+        // *** DELETE CITY BUTTON *** //
         _btnDeleteCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -145,7 +143,7 @@ public class ChooseCity extends AppCompatActivity {
                 boolean checked = false;
 
                 Log.d("ChooseCity/DELETE CITY", "Count: " + count);
-                for(int i=0; i<count; i++) {
+                for(int i = 0; i < count; i++) {
                     CheckBox chkCitySelected = (CheckBox) ll.getChildAt(i);
                     String cityId = String.valueOf(chkCitySelected.getId());
 
@@ -156,6 +154,8 @@ public class ChooseCity extends AppCompatActivity {
                         checked = true;
                         Integer isDeleted =  myDB.deleteData(cityId);
                         Log.d("ChooseCity/DELETE CITY", "DATA DELETED: " + isDeleted);
+
+                        FillLocationsRecord();
                     }
                 }
 
@@ -164,12 +164,13 @@ public class ChooseCity extends AppCompatActivity {
             }
         });
 
+        // *** VIEW WEATHER CITY BUTTON *** //
         _btnViewWeatherCity.setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.N)
             @Override
             public void onClick(View view) {
                 int count = ll.getChildCount();
                 int qtyCheckd = 0;
+                int lastIdChecked = -1;
 
                 for(int i = 0; i < count; i++) {
                     CheckBox chkCitySelected = (CheckBox) ll.getChildAt(i);
@@ -179,15 +180,22 @@ public class ChooseCity extends AppCompatActivity {
 
                     if (chkCitySelected.isChecked()) {
                         qtyCheckd++;
+                        lastIdChecked = chkCitySelected.getId();
                     }
                 }
 
-                City selectedCity = (City)SQLLocations.stream().filter(f -> ((City) f).CityId() == 9).findFirst().orElse(null);
+                City city = null;
+                for (int i = 0; i < SQLLocations.size(); i++) {
+                    if (SQLLocations.get(i).CityId() == lastIdChecked) {
+                        city = SQLLocations.get(i);
+                        break;
+                    }
+                }
 
-                if (selectedCity != null)
-                    Log.d("ChooseCity/VIEW WEATHER", selectedCity.CityName() + " / " + selectedCity.CityId() + " / " + selectedCity.Lat() + " / " + selectedCity.Lng());
+                if (city != null)
+                    Log.d("ChooseCity/VIEW WEATHER", city.CityName() + " / " + city.CityId() + " / " + city.Lat() + " / " + city.Lng());
                 else
-                    Log.d("ChooseCity/VIEW WEATHER", "NULL VALUE");
+                    Log.d("ChooseCity/VIEW WEATHER", "City is NULL VALUE");
 
                 if (qtyCheckd == 0)
                     Toast.makeText(ChooseCity.this, "Choose one city", Toast.LENGTH_LONG).show();
@@ -195,10 +203,13 @@ public class ChooseCity extends AppCompatActivity {
                     Toast.makeText(ChooseCity.this, "CITY SELECTED", Toast.LENGTH_LONG).show();
 
                     Intent intent = new Intent(ChooseCity.this, MainActivity.class);
-                    intent.putExtra("id", selectedCity.CityId()); // Set your ID as a Intent Extra
-                    intent.putExtra("name", selectedCity.CityName()); // Set your ID as a Intent Extra
-                    intent.putExtra("lat", selectedCity.Lat()); // Set your ID as a Intent Extra
-                    intent.putExtra("lng", selectedCity.Lng()); // Set your ID as a Intent Extra
+                    intent.putExtra("id", city.CityId()); // Set your ID as a Intent Extra
+                    intent.putExtra("name", city.CityName()); // Set your ID as a Intent Extra
+                    intent.putExtra("lat", city.Lat()); // Set your ID as a Intent Extra
+                    intent.putExtra("lng", city.Lng()); // Set your ID as a Intent Extra
+
+                    Log.d("ChooseCity/VIEW WEATHER", "LONG DA CITY " + city.Lng());
+
                     startActivity(intent);
                 }
                 else
@@ -206,6 +217,7 @@ public class ChooseCity extends AppCompatActivity {
             }
         });
 
+        // *** SEARCH CITY BUTTON *** //
         _btnSearchCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -226,6 +238,7 @@ public class ChooseCity extends AppCompatActivity {
             }
         });
 
+        // *** BACK MAIN CITY BUTTON *** //
         _btnBackMain.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -237,10 +250,15 @@ public class ChooseCity extends AppCompatActivity {
         _btnAddNewCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //boolean isInserted =  myDB.insertData("Vancouver","49.263849","-123.1310");
-                boolean isInserted =  myDB.insertData("Toronto","43.70011","-79.4163");
-                if(isInserted==true){
+                //boolean isInserted =  myDB.insertData("Vancouver","49.263849","-123.1310", "CA");
+                //boolean isInserted =  myDB.insertData("Toronto","43.70011","-79.4163", "CA");
+                boolean isInserted =  myDB.insertData("Rio de Janeiro","-22.90278","-43.2075", "BR");
+
+                Log.d("CHOOSE CITY/AddLocation", "isInserted: " + isInserted);
+
+                if (isInserted == true){
                     Toast.makeText(ChooseCity.this, "Data Inserted", Toast.LENGTH_LONG).show();
+                    FillLocationsRecord();
                 }
                 else{
                     Toast.makeText(ChooseCity.this, "Data NOT Inserted", Toast.LENGTH_LONG).show();
@@ -251,6 +269,8 @@ public class ChooseCity extends AppCompatActivity {
     private void FillLocationsRecord() {
         //Get Locations already in the database
         LinearLayout ll3 = findViewById(R.id.Lresult);
+        ll3.removeAllViews();
+
         SQLLocations = GetSQLLocationsSQL();
 
         //Feed Second ListView
@@ -264,34 +284,9 @@ public class ChooseCity extends AppCompatActivity {
             //cb.setTextAppearance(this, R.style.Widget_AppCompat_Button_Colored);
 
             ll3.addView(cb);
-            cb.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    if(cb.isChecked()){
-                        /// CODIGO RETIRADO TEMPORARIAMENTE
-                    }else{
-                        /// CODIGO RETIRADO TEMPORARIAMENTE
-                    }
-                }
-            });
         }
     }
 
-    private void DeleteData() {
-        Toast.makeText(ChooseCity.this, "H  E  R  E", Toast.LENGTH_LONG).show();
-
-        //Check which cities are selected
-        int i = SQLLocations.size();
-        Toast.makeText(ChooseCity.this, i, Toast.LENGTH_LONG).show();
-
-        /* Integer deletedRows = myDB.deleteData(editText_ID.getText().toString());
-
-        if (deletedRows>0){Toast.makeText(ChooseCity.this, "Data Deleted", Toast.LENGTH_LONG).show();
-        }
-        else {
-            Toast.makeText(ChooseCity.this, "Data NOT Deleted", Toast.LENGTH_LONG).show();
-        }*/
-    }
     private ArrayList<String> GetPossibleLocationsAPI(String NewLocation ){
         //Get Locations from API returns an ArrayList
         ArrayList<String> CityList = new ArrayList<String>();
@@ -302,7 +297,7 @@ public class ChooseCity extends AppCompatActivity {
 
         return CityList;
     }
-    private List<City> GetSQLLocationsSQL() {
+    private ArrayList<City> GetSQLLocationsSQL() {
         //All Locations From SQLite
         Cursor res = myDB.getAllData();
         int DBsize = res.getCount();
@@ -312,22 +307,12 @@ public class ChooseCity extends AppCompatActivity {
 
         String City = "";
         int count = 1;
+
         while(res.moveToNext()){
-            //CityList.add(new City(res.getInt(0), (String)res.getString(1)));
-            CityList.add(new City(res.getInt(0), (String)res.getString(1), (String)res.getString(2), (String)res.getString(3)));
+            CityList.add(new City(res.getInt(0), (String)res.getString(1), res.getDouble(2), res.getDouble(3)));
             Log.d("CHOOSE CITY/GetSQLLoc", "i(" + count + "): " + res.getInt(0) + " / " + res.getString(1));
 
-            /*CityList.add(res.getString(0));
-            CityList.add(res.getString(1));
-            CityList.add(res.getString(2));
-            CityList.add(res.getString(3));*/
-
-//            City = "ID: "+res.getString(0)+ "City :"+res.getString(1);
-  //          CityList.add(count + ": " + City);
-            //buffer.append("Name Location :"+res.getString(1)+"\n");
-            //buffer.append("Lat: "+res.getString(2)+"\n");
-            //buffer.append("Long : "+res.getString(3)+"\n\n");
-            count ++;
+            count++;
         }
 
         return CityList;
