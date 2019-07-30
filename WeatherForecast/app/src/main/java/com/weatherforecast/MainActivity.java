@@ -57,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
     public double longitude = 0;
     public String locality = "";
     public String country = "";
+    public String metric = "";
 
     private boolean getWeatherFromGPS = true;
 
@@ -98,6 +99,7 @@ public class MainActivity extends AppCompatActivity {
             locality = intentInfo.getStringExtra("name");
             latitude = (Double) intentInfo.getDoubleExtra("lat", 0.0);
             longitude = (Double) intentInfo.getDoubleExtra("lng", 0.0);
+            metric = intentInfo.getStringExtra("metric");
 
             Log.d("M ACT/ONCREATE", "RETRIEVED: " + cityId + " / " + locality + " / " + latitude + " / " + longitude);
 
@@ -157,12 +159,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public class OpenWeatherAPI {
-        private static final String URL_OPEN_WEATHER_MAP_API = "http://api.openweathermap.org/data/2.5/weather?q=%s&units=metric";
+        private static final String URL_OPEN_WEATHER_MAP_API = "http://api.openweathermap.org/data/2.5/weather?q=%s&units=%s";
 
         public JSONObject getJSONWeather(Context context, String locality) {
             try {
                 Log.d("M ACT/GETJSONWEATHER", "CALLING [" + locality + "]...");
-                URL url = new URL(String.format(URL_OPEN_WEATHER_MAP_API, locality));
+                URL url = new URL(String.format(URL_OPEN_WEATHER_MAP_API, locality, metric));
                 HttpURLConnection httpConn = (HttpURLConnection)url.openConnection();
 
                 Log.d("M ACT/GETJSONWEATHER", url.toString());
@@ -291,9 +293,12 @@ public class MainActivity extends AppCompatActivity {
         } finally {
             txtLocation.setText(locality);
 
-            txtLabelTemp.setText(String.format("%.0f", temperature) + "°C");
-            txtLabelTempMin.setText(String.format("%.0f", minTemp) + "°C");
-            txtLabelTempMax.setText(String.format("%.0f", maxTemp) + "°C");
+            String initial = (metric.equals("metric") ? "°C" : "°F");
+            Log.d("GPS LISTENER", "initial: " + initial);
+
+            txtLabelTemp.setText(String.format("%.0f", temperature) + initial);
+            txtLabelTempMin.setText(String.format("%.0f", minTemp) + initial);
+            txtLabelTempMax.setText(String.format("%.0f", maxTemp) + initial);
             txtLabelWeather.setText(weatherDescription);
 
             String unplashURL = "https://source.unsplash.com/600x800/?" + locality + "," + country + ",city";
