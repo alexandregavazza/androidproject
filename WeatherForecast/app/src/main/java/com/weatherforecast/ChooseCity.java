@@ -35,17 +35,14 @@ public class ChooseCity extends AppCompatActivity {
     private static final String URL_CITY_LIST_API = "http://geodb-free-service.wirefreethought.com/v1/geo/cities?limit=5&offset=0&namePrefix=%s";
 
     DatabaseHelper myDB;
-    private Button _btnDeleteCity;
-    private Button _btnBackMain;
     private Button _btnAddNewCity;
-    private Button _btnSearchCity;
-    private Button _btnViewWeatherCity;
     private EditText _txtNewLocation;
     private RadioGroup rbg;
-    private CheckBox cb;
     private RadioButton rb;
+
     private LinearLayout ll;
     private LinearLayout l2;
+
     private ArrayList<City> SQLLocations = new ArrayList<>();
     private ArrayList<City> cityList = new ArrayList<>();
     private int _gpsLocationCityId = -1;
@@ -98,10 +95,7 @@ public class ChooseCity extends AppCompatActivity {
             return _countryCode;
         }
 
-        public void CityId(int cityId)
-        {
-            _cityId = cityId;
-        }
+        public void CityId(int cityId) { _cityId = cityId; }
 
         public void CityName(String cityName)
         {
@@ -131,11 +125,11 @@ public class ChooseCity extends AppCompatActivity {
 
         myDB = new DatabaseHelper(this);
 
-        _btnDeleteCity = (Button) findViewById(R.id.btnDeleteCity);
-        _btnBackMain = (Button) findViewById(R.id.btnBackMain);
+        Button btnDeleteCity = (Button) findViewById(R.id.btnDeleteCity);
+        Button btnBackMain = (Button) findViewById(R.id.btnBackMain);
         _btnAddNewCity = (Button) findViewById(R.id.btnAddNewCity);
-        _btnSearchCity = (Button) findViewById(R.id.btnSearchCity);
-        _btnViewWeatherCity = (Button) findViewById(R.id.btnViewWeatherCity);
+        Button _btnSearchCity = (Button) findViewById(R.id.btnSearchCity);
+        Button _btnViewWeatherCity = (Button) findViewById(R.id.btnViewWeatherCity);
         _txtNewLocation = (EditText)findViewById(R.id.txtNewLoacation);
         ll = findViewById(R.id.Lresult);
         l2 = findViewById(R.id.l2);
@@ -150,7 +144,7 @@ public class ChooseCity extends AppCompatActivity {
         FillLocationsRecord();
 
         // *** DELETE CITY BUTTON *** //
-        _btnDeleteCity.setOnClickListener(new View.OnClickListener() {
+        btnDeleteCity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 int count = ll.getChildCount();
@@ -309,7 +303,7 @@ public class ChooseCity extends AppCompatActivity {
         });
 
         // *** BACK MAIN CITY BUTTON *** //
-        _btnBackMain.setOnClickListener(new View.OnClickListener() {
+        btnBackMain.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 finish();
@@ -337,10 +331,6 @@ public class ChooseCity extends AppCompatActivity {
                 if (city != null) {
                     Log.d("ChooseCity/AddLocation", "SELECTED CITY -> " + String.valueOf(city.CityName()));
                     isInserted = myDB.insertData(city.CityName(), city.Lat(), city.Lng(), city.CountryCode());
-
-                    //isInserted =  myDB.insertData("Vancouver","49.263849","-123.1310", "CA");
-                    //isInserted =  myDB.insertData("Toronto","43.70011","-79.4163", "CA");
-                    //isInserted =  myDB.insertData("Rio de Janeiro","-22.90278","-43.2075", "BR");
                 }
                 else {
                     Log.d("ChooseCity/AddLocation", "SELECTED CITY -> NOT FOUND");
@@ -352,9 +342,8 @@ public class ChooseCity extends AppCompatActivity {
                     Toast.makeText(ChooseCity.this, "City added!", Toast.LENGTH_LONG).show();
                     FillLocationsRecord();
                 }
-                else{
+                else
                     Toast.makeText(ChooseCity.this, "Select the city!", Toast.LENGTH_LONG).show();
-                }
             }
         });
     }
@@ -365,7 +354,7 @@ public class ChooseCity extends AppCompatActivity {
 
         SQLLocations = GetSQLLocationsSQL();
 
-        cb = new CheckBox(this);
+        CheckBox cb = new CheckBox(this);
         cb.setId(0);
         cb.setText("[GPS Location]");
         cb.setOnClickListener(new View.OnClickListener() {

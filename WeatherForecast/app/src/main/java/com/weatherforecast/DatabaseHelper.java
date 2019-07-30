@@ -19,7 +19,6 @@ class DatabaseHelper extends SQLiteOpenHelper {
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, 1);
-        //SQLiteDatabase db =  this.getWritableDatabase();
     }
 
     @Override
@@ -50,7 +49,7 @@ class DatabaseHelper extends SQLiteOpenHelper {
         else
             return true;
     }
-    
+
     public Cursor getAllData(){
         SQLiteDatabase db =  this.getWritableDatabase();
         Cursor res = db.rawQuery("select * from "+TABLE_NAME,null);

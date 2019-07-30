@@ -64,8 +64,6 @@ public class MainActivity extends AppCompatActivity {
     private double minTemp = 0.0;
     private double maxTemp = 0.0;
     private String weatherDescription = "";
-    private String weatherIcon = "";
-    private String weatherDetail = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -115,21 +113,13 @@ public class MainActivity extends AppCompatActivity {
 
             try {
                 if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                    // TODO: Consider calling
-                    //    ActivityCompat#requestPermissions
-                    // here to request the missing permissions, and then overriding
-                    //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
-                    //                                          int[] grantResults)
-                    // to handle the case where the user grants the permission. See the documentation
-                    // for ActivityCompat#requestPermissions for more details.
                     Log.d("M ACT/ONCREATE", "GPS ACCESS DISABLED.");
 
                     // FORCE TO GO TO CELLPHONE SETTINGS TO CHANGE GPS PERMISSION
                     Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                     startActivity(intent);
-                } else {
+                } else
                     Log.d("M ACT/ONCREATE", "GPS ACCESS ENABLED.");
-                }
 
                 locationManager.requestLocationUpdates(GPS_PROVIDER, 5000, 10, GPSLocationListener);
             } catch (Exception ex) {
@@ -227,7 +217,6 @@ public class MainActivity extends AppCompatActivity {
         List<Address> addressList;
 
         try {
-            //addressList = geocoder.getFromLocation(37.42279, -122.08506, 1);
             addressList = geocoder.getFromLocation(latitude, longitude, 1);
 
             Log.d("M ACT/ONLOCATIONCHANGE", "addressList.size(): " + addressList.size());
@@ -284,8 +273,8 @@ public class MainActivity extends AppCompatActivity {
                     minTemp = jsonOMain.getDouble("temp_min");
                     maxTemp = jsonOMain.getDouble("temp_max");
                     weatherDescription = jsonOWeather.getString("main");
-                    weatherIcon = jsonOWeather.getString("icon");
-                    weatherDetail = jsonOWeather.getString("description");
+                    String weatherIcon = jsonOWeather.getString("icon");
+                    String weatherDetail = jsonOWeather.getString("description");
                     String iconURL = "http://openweathermap.org/img/wn/" + weatherIcon + "@2x.png";
 
                     //ICON
@@ -308,7 +297,6 @@ public class MainActivity extends AppCompatActivity {
             txtLabelWeather.setText(weatherDescription);
 
             String unplashURL = "https://source.unsplash.com/600x800/?" + locality + "," + country + ",city";
-            //String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city," + weatherDetail;
 
             Picasso.get()
                     .load(unplashURL)
@@ -323,12 +311,12 @@ public class MainActivity extends AppCompatActivity {
 
                         @Override
                         public void onBitmapFailed(Exception e, Drawable errorDrawable) {
-                            Log.d("M ACT/ONLOCATIONCHANGE", "Image failed to load!");
+                            Log.d("M ACT/ONLOCATIONCHANGE", "onBitmapFailed!");
                         }
 
                         @Override
                         public void onPrepareLoad(Drawable placeHolderDrawable) {
-
+                            Log.d("M ACT/ONLOCATIONCHANGE", "onPrepareLoad!");
                         }
                     });
             Log.d("M ACT/ONLOCATIONCHANGE", unplashURL);
