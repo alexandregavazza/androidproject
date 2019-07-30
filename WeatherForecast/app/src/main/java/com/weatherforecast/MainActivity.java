@@ -58,12 +58,14 @@ public class MainActivity extends AppCompatActivity {
     public String locality = "";
     public String country = "";
 
-    public Double temperature = 0.0;
-    public Double minTemp = 0.0;
-    public Double maxTemp = 0.0;
-    public String weatherDescription = "";
-    public String weatherIcon = "";
-    public String weatherDetail = "";
+    private boolean getWeatherFromGPS = true;
+
+    private double temperature = 0.0;
+    private double minTemp = 0.0;
+    private double maxTemp = 0.0;
+    private String weatherDescription = "";
+    private String weatherIcon = "";
+    private String weatherDetail = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,15 +93,20 @@ public class MainActivity extends AppCompatActivity {
         // GET CURRENT WEATHER
         Intent intentInfo = getIntent();
         Log.d("M ACT/ONCREATE", "Extra intent info step.");
+
         if (intentInfo != null && intentInfo.getExtras() != null) {
             Log.d("M ACT/ONCREATE", "RETRIEVING DATA FROM CHOOSECITY...");
-            String cityId = intentInfo.getStringExtra("id");
+            int cityId = (int) intentInfo.getIntExtra("id", 0);
             locality = intentInfo.getStringExtra("name");
             latitude = (Double) intentInfo.getDoubleExtra("lat", 0.0);
             longitude = (Double) intentInfo.getDoubleExtra("lng", 0.0);
 
             Log.d("M ACT/ONCREATE", "RETRIEVED: " + cityId + " / " + locality + " / " + latitude + " / " + longitude);
-            getFromChooseCity = true;
+
+            if (cityId == 0)
+                getFromChooseCity = false;
+            else
+                getFromChooseCity = true;
         }
 
         if (!getFromChooseCity) {
@@ -300,7 +307,7 @@ public class MainActivity extends AppCompatActivity {
             txtLabelTempMax.setText(String.format("%.0f", maxTemp) + "°C");
             txtLabelWeather.setText(weatherDescription);
 
-            String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city";
+            String unplashURL = "https://source.unsplash.com/600x800/?" + locality + "," + country + ",city";
             //String unplashURL = "https://source.unsplash.com/1080x1920/?" + locality + "," + country + ",city," + weatherDetail;
 
             Picasso.get()
