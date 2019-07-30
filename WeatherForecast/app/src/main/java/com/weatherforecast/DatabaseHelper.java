@@ -50,26 +50,13 @@ class DatabaseHelper extends SQLiteOpenHelper {
         else
             return true;
     }
+    
     public Cursor getAllData(){
         SQLiteDatabase db =  this.getWritableDatabase();
         Cursor res = db.rawQuery("select * from "+TABLE_NAME,null);
         return res;
     }
 
-    public boolean updateData(String id,String name_loc, Double lat_loc, Double long_loc, String country_loc){
-        SQLiteDatabase db =  this.getWritableDatabase();
-        ContentValues contentValues = new ContentValues();
-
-        contentValues.put(Col_1, id);
-        contentValues.put(Col_2, name_loc);
-        contentValues.put(Col_3, lat_loc);
-        contentValues.put(Col_4, long_loc);
-        contentValues.put(Col_5, country_loc);
-
-        db.update(TABLE_NAME,contentValues,"ID = ?",new String[]{id});
-        return true;
-
-    }
     public Integer deleteData(String id){
         SQLiteDatabase db =  this.getWritableDatabase();
 
