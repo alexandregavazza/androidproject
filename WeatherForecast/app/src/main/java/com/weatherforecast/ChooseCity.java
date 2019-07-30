@@ -2,6 +2,7 @@ package com.weatherforecast;
 
 import android.content.Intent;
 import android.database.Cursor;
+import android.graphics.Color;
 import android.os.Build;
 import android.support.annotation.RequiresApi;
 import android.support.v7.app.AppCompatActivity;
@@ -62,13 +63,13 @@ public class ChooseCity extends AppCompatActivity {
             _cityName = cityName;
         }
 
-        public City(int cityId, String cityName, Double lat, Double lng)
+        public City(int cityId, String cityName, Double lat, Double lng, String countryCode)
         {
             _cityId = cityId;
             _cityName = cityName;
             _lat = lat;
             _lng = lng;
-            //_countryCode = countryCode;
+            _countryCode = countryCode;
         }
 
         public int CityId()
@@ -138,6 +139,7 @@ public class ChooseCity extends AppCompatActivity {
         ll = findViewById(R.id.Lresult);
         l2 = findViewById(R.id.l2);
         rbg = new RadioGroup(this);
+        rbg.setBackgroundResource(R.color.colorWeather);
 
         //Clear List
         ll.removeAllViews();
@@ -165,10 +167,10 @@ public class ChooseCity extends AppCompatActivity {
                         checked = true;
                         Integer isDeleted =  myDB.deleteData(cityId);
                         Log.d("ChooseCity/DELETE CITY", "DATA DELETED: " + isDeleted);
-
-                        FillLocationsRecord();
                     }
                 }
+
+                FillLocationsRecord();
 
                 if (!checked)
                     Toast.makeText(ChooseCity.this, "Choose at least one city", Toast.LENGTH_LONG).show();
@@ -268,8 +270,9 @@ public class ChooseCity extends AppCompatActivity {
                             String cityName = jsonORoot.getString("city");
                             Double cityLat = jsonORoot.getDouble("latitude");
                             Double cityLng = jsonORoot.getDouble("longitude");
+                            String countryCode = jsonORoot.getString("country");
 
-                            City city = new City(cityId, cityName, cityLat, cityLng);
+                            City city = new City(cityId, cityName, cityLat, cityLng, countryCode);
                             cityList.add(city);
 
                             Log.d("ChooseCity/CITY-ITEM", cityId + " / " + cityName + " / " + cityLat + " / " + cityLng);
@@ -280,7 +283,7 @@ public class ChooseCity extends AppCompatActivity {
                         for (int i = 0 ; i < cityList.size(); i++) {
                             rb = new RadioButton(ChooseCity.this);
                             rb.setId(cityList.get(i).CityId());
-                            rb.setText(cityList.get(i).CityName());
+                            rb.setText(cityList.get(i).CityName() + ", " + cityList.get(i).CountryCode());
                             rbg.addView(rb);
                         }
 
@@ -302,6 +305,7 @@ public class ChooseCity extends AppCompatActivity {
             }
         });
     }
+
     private void AddLocation() {
         _btnAddNewCity.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -353,11 +357,7 @@ public class ChooseCity extends AppCompatActivity {
         for (int i=0 ; i < SQLLocations.size(); i++) {//Add the four in four because I want to show only the City name!!!!!
             cb = new CheckBox(this);
             cb.setId(SQLLocations.get(i).CityId());
-            cb.setText(SQLLocations.get(i).CityName());
-            //cb.setLinkTextColor(Color.parseColor("#ff0000"));
-            //cb.setTextColor(Color.parseColor("#ff8000"));
-            //cb.setTextAppearance(this, R.style.CheckBoxTheme);
-            //cb.setTextAppearance(this, R.style.Widget_AppCompat_Button_Colored);
+            cb.setText(SQLLocations.get(i).CityName() + ", " + SQLLocations.get(i).CountryCode());
 
             ll3.addView(cb);
         }
@@ -386,7 +386,7 @@ public class ChooseCity extends AppCompatActivity {
         int count = 1;
 
         while(res.moveToNext()){
-            CityList.add(new City(res.getInt(0), (String)res.getString(1), res.getDouble(2), res.getDouble(3)));
+            CityList.add(new City(res.getInt(0), (String)res.getString(1), res.getDouble(2), res.getDouble(3), res.getString(4)));
             Log.d("CHOOSE CITY/GetSQLLoc", "i(" + count + "): " + res.getInt(0) + " / " + res.getString(1));
 
             count++;

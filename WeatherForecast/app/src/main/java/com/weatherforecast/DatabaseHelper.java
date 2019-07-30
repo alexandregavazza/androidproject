@@ -73,7 +73,7 @@ class DatabaseHelper extends SQLiteOpenHelper {
     public Integer deleteData(String id){
         SQLiteDatabase db =  this.getWritableDatabase();
 
-        Log.d("DELETANDO...", id);
+        Log.d("REMOVING...", id);
         return db.delete(TABLE_NAME, "ID = ?",new String[]{id});
     }
 }
