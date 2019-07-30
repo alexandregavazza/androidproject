@@ -4,66 +4,63 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorPrimary"
     tools:context=".ChooseCity">
 
     <EditText
         android:id="@+id/txtNewLoacation"
-        android:layout_width="175dp"
-        android:layout_height="50dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginRight="10dp"
-        android:layout_marginBottom="23dp"
+        android:layout_width="253dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
         android:ems="10"
-        android:hint="Location to be fond"
+        android:hint="Location to be searched"
         android:inputType="textPersonName"
-        app:layout_constraintBottom_toTopOf="@+id/sv2"
-        app:layout_constraintEnd_toStartOf="@+id/btnSearchCity"
+        android:textColorHint="@android:color/background_light"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        tools:layout_constraintBaseline_toBaselineOf="@+id/btnSearchCity"
+        tools:layout_editor_absoluteY="16dp" />
 
     <ScrollView
         android:id="@+id/sv"
-        android:layout_width="363dp"
-        android:layout_height="219dp"
+        android:layout_width="371dp"
+        android:layout_height="313dp"
         android:layout_marginStart="8dp"
         android:layout_marginLeft="8dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="4dp"
         android:layout_marginEnd="19dp"
         android:layout_marginRight="19dp"
-        android:layout_marginBottom="91dp"
-        android:background="@color/colorAccent"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:background="@color/colorWeather"
+        android:padding="5dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.85">
+        app:layout_constraintTop_toBottomOf="@+id/btnAddNewCity">
 
         <LinearLayout
             android:id="@+id/Lresult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"></LinearLayout>
+            android:orientation="vertical"
+            android:textColor="#7fff09"></LinearLayout>
     </ScrollView>
 
     <ScrollView
         android:id="@+id/sv2"
-        android:layout_width="357dp"
-        android:layout_height="120dp"
+        android:layout_width="372dp"
+        android:layout_height="112dp"
         android:layout_marginStart="8dp"
         android:layout_marginLeft="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="32dp"
-        android:layout_marginRight="32dp"
-        android:layout_marginBottom="9dp"
-        android:background="?attr/colorAccent"
-        app:layout_constraintBottom_toTopOf="@+id/btnAddNewCity"
+        android:layout_marginTop="80dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginRight="8dp"
+        android:background="@color/colorPrimary"
+        android:fillViewport="true"
+        android:paddingBottom="5dp"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.421"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnSearchCity">
+        app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
             android:id="@+id/l2"
@@ -74,14 +71,15 @@
             <RadioGroup
                 android:id="@+id/rbg2"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/ic_launcher_background">
+                android:layout_height="wrap_content"
+                android:background="@color/colorWeather">
 
                 <RadioButton
                     android:id="@+id/rb1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:background="@color/colorWeather"
                     android:text="RadioButton" />
 
                 <RadioButton
@@ -89,7 +87,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="RadioButton" />
+                    android:text="RadioButton"
+                    android:textColor="@android:color/background_light" />
             </RadioGroup>
         </LinearLayout>
     </ScrollView>
@@ -98,67 +97,57 @@
         android:id="@+id/btnDeleteCity"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="16dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginEnd="12dp"
         android:text="Delete"
         app:layout_constrainedHeight="false"
         app:layout_constrainedWidth="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/btnBackMain"
-        app:layout_constraintStart_toEndOf="@+id/btnViewWeatherCity"
         app:layout_constraintTop_toBottomOf="@+id/sv" />
 
     <Button
         android:id="@+id/btnBackMain"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="22dp"
-        android:layout_marginRight="22dp"
+        android:layout_marginEnd="8dp"
         android:text="Back"
-        app:layout_constraintBaseline_toBaselineOf="@+id/btnDeleteCity"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/btnDeleteCity" />
+        app:layout_constraintBaseline_toBaselineOf="@id/btnDeleteCity"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <Button
         android:id="@+id/btnSearchCity"
-        android:layout_width="0dp"
+        android:layout_width="114dp"
         android:layout_height="48dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="21dp"
-        android:layout_marginRight="21dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginRight="16dp"
         android:text="Search"
-        app:layout_constraintBottom_toTopOf="@+id/sv2"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/txtNewLoacation"
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/btnAddNewCity"
-        android:layout_width="367dp"
-        android:layout_height="50dp"
+        android:layout_width="375dp"
+        android:layout_height="51dp"
         android:layout_marginStart="8dp"
-        android:layout_marginLeft="8dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="8dp"
-        android:layout_marginRight="8dp"
         android:layout_marginBottom="8dp"
         android:text="ADD"
-        app:layout_constraintBottom_toTopOf="@+id/sv"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.571"
+        app:layout_constraintHorizontal_bias="0.541"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/sv2" />
+        app:layout_constraintTop_toBottomOf="@+id/sv2"
+        app:layout_constraintVertical_bias="0.021" />
 
     <Button
         android:id="@+id/btnViewWeatherCity"
-        android:layout_width="0dp"
+        android:layout_width="177dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginLeft="12dp"
+        android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:layout_marginRight="8dp"
         android:text="VIEW WEATHER"
         app:layout_constraintBaseline_toBaselineOf="@+id/btnDeleteCity"
         app:layout_constraintEnd_toStartOf="@+id/btnDeleteCity"

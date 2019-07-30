@@ -19,9 +19,7 @@ class DatabaseHelper extends SQLiteOpenHelper {
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, 1);
-        //SQLiteDatabase db =  this.getWritableDatabase();
     }
-
 
     @Override
     public void onCreate(SQLiteDatabase db) {
@@ -35,46 +33,33 @@ class DatabaseHelper extends SQLiteOpenHelper {
         Log.d("MyDb","onUpgrade");
         onCreate(db);
     }
-    public boolean insertData(String name_loc, String lat_loc,String long_loc){
+
+    public boolean insertData(String name_loc, Double lat_loc, Double long_loc, String country_loc){
         SQLiteDatabase db =  this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put(Col_2, name_loc);
         contentValues.put(Col_3, lat_loc);
         contentValues.put(Col_4, long_loc);
-        //contentValues.put(Col_4, country_loc);
+        contentValues.put(Col_5, country_loc);
 
-//        db.insert(TABLE_NAME,null,contentValues);
         long result =  db.insert(TABLE_NAME,null,contentValues);
+
         if (result == -1)
             return false;
         else
             return true;
-
     }
+
     public Cursor getAllData(){
         SQLiteDatabase db =  this.getWritableDatabase();
         Cursor res = db.rawQuery("select * from "+TABLE_NAME,null);
         return res;
-
     }
 
-    public boolean updateData(String id,String name_loc, String lat_loc, String long_loc){
-        SQLiteDatabase db =  this.getWritableDatabase();
-        ContentValues contentValues = new ContentValues();
-
-        contentValues.put(Col_1, id);
-        contentValues.put(Col_2, name_loc);
-        contentValues.put(Col_3, lat_loc);
-        contentValues.put(Col_4, long_loc);
-        //contentValues.put(Col_5, countrycode);
-
-        db.update(TABLE_NAME,contentValues,"ID = ?",new String[]{id});
-        return true;
-
-    }
     public Integer deleteData(String id){
         SQLiteDatabase db =  this.getWritableDatabase();
-        return db.delete(TABLE_NAME, "ID = ?",new String[]{id});
 
+        Log.d("REMOVING...", id);
+        return db.delete(TABLE_NAME, "ID = ?",new String[]{id});
     }
 }

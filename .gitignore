@@ -1,1 +1,3 @@
 # Add any directories, files, or patterns you don't want to be tracked by version control
+/WeatherForecast/.idea/encodings.xml
+/WeatherForecast/.idea/codeStyles/Project.xml
