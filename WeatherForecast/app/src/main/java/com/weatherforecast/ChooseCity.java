@@ -136,6 +136,9 @@ public class ChooseCity extends AppCompatActivity {
         rbg = new RadioGroup(this);
         rbg.setBackgroundResource(R.color.colorWeather);
 
+        RadioButton rbCelsius = (RadioButton) findViewById(R.id.rbCelsius);
+        RadioButton rbFah = (RadioButton) findViewById(R.id.rbFahrenheit);
+
         //Clear List
         ll.removeAllViews();
         l2.removeAllViews();
@@ -211,13 +214,25 @@ public class ChooseCity extends AppCompatActivity {
                 if (qtyCheckd == 1 || _gpsLocationCityId == 0)
                 {
                     Toast.makeText(ChooseCity.this, "CITY SELECTED!", Toast.LENGTH_SHORT).show();
+                    String metric = "metric";
+
+                    if (rbCelsius.isChecked())
+                    {
+                        Log.d("ChooseCity/VIEW WEATHER", "Celsius selected.");
+                        metric = "metric";
+                    }
+                    else
+                    {
+                        metric = "imperial";
+                        Log.d("ChooseCity/VIEW WEATHER", "Fahrenheit selected.");
+                    }
 
                     Intent intent = new Intent(ChooseCity.this, MainActivity.class);
                     intent.putExtra("id", city.CityId()); // Set your ID as a Intent Extra
                     intent.putExtra("name", city.CityName()); // Set your ID as a Intent Extra
                     intent.putExtra("lat", city.Lat()); // Set your ID as a Intent Extra
                     intent.putExtra("lng", city.Lng()); // Set your ID as a Intent Extra
-                    intent.putExtra("metric", "imperial");
+                    intent.putExtra("metric", metric);
 
                     Log.d("ChooseCity/VIEW WEATHER", "CITY ID: " + city.CityId());
 
@@ -317,6 +332,7 @@ public class ChooseCity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 City city = null;
+                boolean cityExists = false;
 
                 for (int i = 0; i < rbg.getChildCount(); i++) {
                     RadioButton radioSelectedCity = (RadioButton) rbg.getChildAt(i);
@@ -327,27 +343,41 @@ public class ChooseCity extends AppCompatActivity {
                     }
                 }
 
+                for (int i = 0; i < SQLLocations.size(); i++) {
+                    if (city.CityId() == SQLLocations.get(i).CityId())
+                    {
+                        cityExists = true;
+                        break;
+                    }
+                }
+
                 boolean isInserted = false;
 
-                if (city != null) {
-                    Log.d("ChooseCity/AddLocation", "SELECTED CITY -> " + String.valueOf(city.CityName()));
-                    isInserted = myDB.insertData(city.CityName(), city.Lat(), city.Lng(), city.CountryCode());
-                }
-                else {
-                    Log.d("ChooseCity/AddLocation", "SELECTED CITY -> NOT FOUND");
-                }
+                if (!cityExists)
+                {
+                    if (city != null) {
+                        Log.d("ChooseCity/AddLocation", "SELECTED CITY -> " + String.valueOf(city.CityName()));
+                        isInserted = myDB.insertData(city.CityName(), city.Lat(), city.Lng(), city.CountryCode());
+                    }
+                    else {
+                        Log.d("ChooseCity/AddLocation", "SELECTED CITY -> NOT FOUND");
+                    }
 
-                Log.d("CHOOSE CITY/AddLocation", "isInserted: " + isInserted);
+                    Log.d("CHOOSE CITY/AddLocation", "isInserted: " + isInserted);
 
-                if (isInserted == true){
-                    Toast.makeText(ChooseCity.this, "City added!", Toast.LENGTH_LONG).show();
-                    FillLocationsRecord();
+                    if (isInserted == true){
+                        Toast.makeText(ChooseCity.this, "City added!", Toast.LENGTH_LONG).show();
+                        FillLocationsRecord();
+                    }
+                    else
+                        Toast.makeText(ChooseCity.this, "Select the city!", Toast.LENGTH_LONG).show();
                 }
                 else
-                    Toast.makeText(ChooseCity.this, "Select the city!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(ChooseCity.this, "City already on the list!", Toast.LENGTH_LONG).show();
             }
         });
     }
+
     private void FillLocationsRecord() {
         //Get Locations already in the database
         LinearLayout ll3 = findViewById(R.id.Lresult);
