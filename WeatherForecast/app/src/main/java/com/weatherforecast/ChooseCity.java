@@ -357,7 +357,7 @@ public class ChooseCity extends AppCompatActivity {
                 {
                     if (city != null) {
                         Log.d("ChooseCity/AddLocation", "SELECTED CITY -> " + String.valueOf(city.CityName()));
-                        isInserted = myDB.insertData(city.CityName(), city.Lat(), city.Lng(), city.CountryCode());
+                        isInserted = myDB.insertData(city.CityId(), city.CityName(), city.Lat(), city.Lng(), city.CountryCode());
                     }
                     else {
                         Log.d("ChooseCity/AddLocation", "SELECTED CITY -> NOT FOUND");
