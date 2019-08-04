@@ -217,6 +217,7 @@ public class ChooseCity extends AppCompatActivity {
                     intent.putExtra("name", city.CityName()); // Set your ID as a Intent Extra
                     intent.putExtra("lat", city.Lat()); // Set your ID as a Intent Extra
                     intent.putExtra("lng", city.Lng()); // Set your ID as a Intent Extra
+                    intent.putExtra("metric", "imperial");
 
                     Log.d("ChooseCity/VIEW WEATHER", "CITY ID: " + city.CityId());
 
