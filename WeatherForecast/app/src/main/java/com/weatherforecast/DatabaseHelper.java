@@ -23,7 +23,7 @@ class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("create table "+TABLE_NAME+"( ID INTEGER PRIMARY KEY AUTOINCREMENT, NAME_LOC TEXT, LAT_LOC TEXT, LONG_LOC TEXT,COUNTRY_LOC TEXT )");
+        db.execSQL("create table "+TABLE_NAME+"( ID INTEGER PRIMARY KEY, NAME_LOC TEXT, LAT_LOC TEXT, LONG_LOC TEXT,COUNTRY_LOC TEXT )");
         Log.d("MyDB", "onCreate");
     }
 
@@ -34,9 +34,10 @@ class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    public boolean insertData(String name_loc, Double lat_loc, Double long_loc, String country_loc){
+    public boolean insertData(Integer cityID,  String name_loc, Double lat_loc, Double long_loc, String country_loc){
         SQLiteDatabase db =  this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
+        contentValues.put(Col_1, cityID);
         contentValues.put(Col_2, name_loc);
         contentValues.put(Col_3, lat_loc);
         contentValues.put(Col_4, long_loc);
